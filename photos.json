@@ -197,6 +197,30 @@
    "cle": "laurent-o",
    "recu": "2026-11-18T19:25:01.618Z",
    "statut": "oui"
+  },
+  {
+   "acc": 0,
+   "cle": "evelyne",
+   "recu": "2026-11-27T05:39:36.617Z",
+   "statut": "non"
+  },
+  {
+   "acc": 0,
+   "cle": "liliane",
+   "recu": "2026-11-27T05:39:45.878Z",
+   "statut": "non"
+  },
+  {
+   "acc": 1,
+   "cle": "patrice-c",
+   "recu": "2026-11-27T05:39:55.583Z",
+   "statut": "peut-etre"
+  },
+  {
+   "acc": 0,
+   "cle": "maurice-d",
+   "recu": "2026-11-27T05:40:03.275Z",
+   "statut": "peut-etre"
   }
  ],
  "seine20": [
