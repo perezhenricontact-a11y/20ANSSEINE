@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "photos": {
+  "Chris|F": "img/direct/chris-f.jpg",
+  "Aurélie|S": "img/direct/aurelie-s.jpg",
+  "Benoit|V": "img/direct/benoit-v.jpg",
+  "Vijitha|C": "img/direct/vijitha-c.jpg",
+  "Emeline|V": "img/direct/emeline-v.jpg",
+  "Guillaume|D": "img/direct/guillaume-d.jpg",
+  "François|V": "img/direct/francois-v.jpg",
+  "Eva|F": "img/direct/eva-f.jpg",
+  "Sylviane|H": "img/direct/sylviane-h.jpg",
+  "Fayçal|M": "img/direct/faycal-m.jpg",
+  "Pauline|M": "img/direct/pauline-m.jpg",
+  "Kevin|M": "img/direct/kevin-m.jpg"
+ },
+ "recents": [
+  {
+   "qui": "Kevin|M",
+   "url": "img/direct/kevin-m.jpg",
+   "date": "2026-12-01T20:58:49.806Z"
+  },
+  {
+   "qui": "Pauline|M",
+   "url": "img/direct/pauline-m.jpg",
+   "date": "2026-12-01T16:40:50.746Z"
+  },
+  {
+   "qui": "Fayçal|M",
+   "url": "img/direct/faycal-m.jpg",
+   "date": "2026-12-01T10:40:05.514Z"
+  },
+  {
+   "qui": "Sylviane|H",
+   "url": "img/direct/sylviane-h.jpg",
+   "date": "2026-12-01T10:38:03.708Z"
+  }
+ ],
+ "fleches": [
+  {
+   "qui": "Aurélie|S",
+   "date": "2026-12-01T09:11:53.426Z"
+  },
+  {
+   "qui": "Christophe|D",
+   "date": "2026-12-01T09:18:47.290Z"
+  },
+  {
+   "qui": "Sylviane|H",
+   "date": "2026-12-01T09:19:14.605Z"
+  },
+  {
+   "qui": "Céline|H",
+   "date": "2026-12-01T09:26:05.406Z"
+  },
+  {
+   "qui": "Chris|F",
+   "date": "2026-12-01T09:34:00.550Z"
+  },
+  {
+   "qui": "Vijitha|C",
+   "date": "2026-12-01T09:38:08.697Z"
+  },
+  {
+   "qui": "Eva|F",
+   "date": "2026-12-01T09:38:18.127Z"
+  },
+  {
+   "qui": "Fayçal|M",
+   "date": "2026-12-01T09:39:00.378Z"
+  },
+  {
+   "qui": "Emeline|V",
+   "date": "2026-12-01T09:50:49.745Z"
+  },
+  {
+   "qui": "Henri|P",
+   "date": "2026-12-01T09:53:10.712Z"
+  },
+  {
+   "qui": "Mathilde|B",
+   "date": "2026-12-01T10:15:03.084Z"
+  },
+  {
+   "qui": "Pauline|M",
+   "date": "2026-12-01T10:55:42.097Z"
+  },
+  {
+   "qui": "Guillaume|D",
+   "date": "2026-12-01T12:58:36.788Z"
+  },
+  {
+   "qui": "Ludovic|G",
+   "date": "2026-12-01T13:46:24.468Z"
+  }
+ ],
+ "plus": [],
+ "maj": "2026-12-02T03:56:14.000Z"
+}

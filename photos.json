@@ -55,6 +55,10 @@
   {
    "cle": "genevieve-r",
    "photo": "casa60/genevieve-r.jpg"
+  },
+  {
+   "cle": "nicolas-v",
+   "photo": "casa60/nicolas-v.jpg"
   }
  ],
  "casa60_reponses": [
@@ -234,8 +238,14 @@
   },
   {
    "acc": 1,
+   "cle": "christian-b",
+   "recu": "2026-12-02T02:26:54.534Z",
+   "statut": "peut-etre"
+  },
+  {
+   "acc": 1,
    "cle": "nicolas-v",
-   "recu": "2026-12-01T20:46:16.819Z",
+   "recu": "2026-12-02T02:28:23.106Z",
    "statut": "oui"
   }
  ],
@@ -413,6 +423,12 @@
   {
    "cle": "ginette-l",
    "statut": "attente"
+  },
+  {
+   "avecVient": false,
+   "cle": "christian-b",
+   "recu": "2026-12-02T02:30:23.501Z",
+   "statut": "peut-etre"
   }
  ]
 }
