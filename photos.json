@@ -41,6 +41,10 @@
    "photo": "casa60/thierry-h.jpg"
   },
   {
+   "cle": "arnaud-v",
+   "photo": "casa60/arnaud-v.jpg"
+  },
+  {
    "cle": "kevin-m",
    "photo": "casa60/kevin-m.jpg"
   },
@@ -221,6 +225,18 @@
    "cle": "maurice-d",
    "recu": "2026-11-27T05:40:03.275Z",
    "statut": "peut-etre"
+  },
+  {
+   "acc": 1,
+   "cle": "arnaud-v",
+   "recu": "2026-12-01T20:38:21.074Z",
+   "statut": "oui"
+  },
+  {
+   "acc": 1,
+   "cle": "nicolas-v",
+   "recu": "2026-12-01T20:46:16.819Z",
+   "statut": "oui"
   }
  ],
  "seine20": [
@@ -393,6 +409,10 @@
    "cle": "anne-s",
    "recu": "2026-11-21T05:14:19.681Z",
    "statut": "oui"
+  },
+  {
+   "cle": "ginette-l",
+   "statut": "attente"
   }
  ]
 }
