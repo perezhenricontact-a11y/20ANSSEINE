@@ -1,7 +1,7 @@
 name: Relevé des photos publiées
 
 # Range dans la branche « releve » une vignette de chaque photo dont la publication est autorisée
-# (20 ans sur la Seine et Casablanca). Sert à tenir à jour les pages de gestion. Ne touche jamais à la branche main.
+# (20 ans sur la Seine, Casablanca et séminaire L'Évasion). Sert à tenir à jour les pages de gestion. Ne touche jamais à la branche main.
 on:
   schedule:
     - cron: '7,37 * * * *'

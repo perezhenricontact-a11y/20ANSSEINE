@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relevé automatique des photos publiées (20 ans sur la Seine et De Casablanca au cochonnet).
+"""Relevé automatique des photos publiées (20 ans sur la Seine, De Casablanca au cochonnet et séminaire L'Évasion).
 
 Lit les deux applications Web publiques (les mêmes que les sites), télécharge une vignette de chaque photo
 dont la publication est autorisée et range le tout dans le dossier donné (branche « releve » du dépôt).
@@ -9,6 +9,8 @@ import json, os, re, sys, unicodedata, urllib.request
 
 S20 = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec'
 C60 = 'https://script.google.com/macros/s/AKfycbwQDL-PFspsg7rDw2DOaBLAxYGfSlllPCx__I4PM2E1zd9b4-PnovGeCX2jKmpCDwNmFw/exec?action=public'
+# Séminaire FORMAPELEC « L'Évasion » (dépôt EVASION2026) : portraits envoyés et inscrits au concours de fléchettes
+EV = 'https://script.google.com/macros/s/AKfycbxJYdbe-s6pZ6D90csvvSL902pIOd4Ud0C6HDzCzEUguEtFnY6PONCCc_UMoA7K4eVS/exec?action=liste'
 UA = {'User-Agent': 'Mozilla/5.0 (releve-photos)'}
 
 
@@ -47,7 +49,71 @@ def vignette(ident, chemin):
     return False
 
 
+def image(url, chemin, largeur=640):
+    """Copie locale d'une photo : lien Drive (vignette), adresse web ou image intégrée (data:). True si le fichier est écrit."""
+    import base64
+    url = str(url or '')
+    d = None
+    try:
+        if url.startswith('data:image'):
+            d = base64.b64decode(url.split(',', 1)[1])
+        elif id_drive(url):
+            ident = id_drive(url)
+            for u in ('https://lh3.googleusercontent.com/d/%s=w%d-rj' % (ident, largeur),
+                      'https://drive.google.com/thumbnail?id=%s&sz=w%d' % (ident, largeur)):
+                try:
+                    o, ct = lire(u, True)
+                    if ct.startswith('image/') and len(o) > 500:
+                        d = o
+                        break
+                except Exception as e:  # noqa
+                    print('  échec', u[:60], e)
+        elif url.startswith('http'):
+            o, ct = lire(url, True)
+            if ct.startswith('image/') and len(o) > 500:
+                d = o
+    except Exception as e:  # noqa
+        print('  image illisible', url[:60], e)
+    if not d:
+        return False
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    if not os.path.exists(chemin) or open(chemin, 'rb').read() != d:
+        open(chemin, 'wb').write(d)
+    return True
+
+
+def evasion(dossier):
+    """Relevé du séminaire L'Évasion, au format du fichier releve.json de la copie privée (Claude) du site :
+    evasion/releve.json (chemins img/direct/…) et evasion/direct/<clé>.jpg. Prénom et initiale seulement."""
+    d = json.loads(lire(EV + '&t=1'))
+    if not d.get('ok') or not isinstance(d.get('photos'), dict):
+        raise ValueError('réponse inattendue')
+    rep = os.path.join(dossier, 'evasion', 'direct')
+    photos, gardes = {}, set()
+    for qui, url in d['photos'].items():
+        nom = slug(qui.replace('|', ' ')) + '.jpg'
+        if image(url, os.path.join(rep, nom)):
+            photos[qui] = 'img/direct/' + nom
+            gardes.add(nom)
+    for nom in (os.listdir(rep) if os.path.isdir(rep) else []):
+        if nom not in gardes:
+            os.remove(os.path.join(rep, nom))
+    recents = [dict(r, url=photos[r['qui']]) for r in d.get('recents', []) if r.get('qui') in photos]
+    sortie = {'ok': True, 'photos': photos, 'recents': recents, 'fleches': d.get('fleches', []), 'plus': d.get('plus', [])}
+    f = os.path.join(dossier, 'evasion', 'releve.json')
+    ancien = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    # la date ne change que si le contenu change (pas d'enregistrement inutile toutes les 30 minutes)
+    sortie['maj'] = ancien.get('maj') if ancien and {k: v for k, v in ancien.items() if k != 'maj'} == sortie else \
+        __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    json.dump(sortie, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print("L'Évasion : %d portraits, %d inscrits aux fléchettes" % (len(photos), len(sortie['fleches'])))
+
+
 def main(dossier):
+    try:
+        evasion(dossier)
+    except Exception as e:  # noqa — le relevé des deux fêtes continue quoi qu'il arrive
+        print("L'Évasion : relevé impossible :", e)
     etat = {'seine20': [], 'casa60': []}
     # ---- 20 ans sur la Seine
     d = json.loads(lire(S20 + '?t=1'))
