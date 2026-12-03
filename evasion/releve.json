@@ -12,28 +12,31 @@
   "Sylviane|H": "img/direct/sylviane-h.jpg",
   "Fayçal|M": "img/direct/faycal-m.jpg",
   "Pauline|M": "img/direct/pauline-m.jpg",
-  "Kevin|M": "img/direct/kevin-m.jpg"
+  "Kevin|M": "img/direct/kevin-m.jpg",
+  "Daniela|V": "img/direct/daniela-v.jpg",
+  "Esteban|G": "img/direct/esteban-g.jpg",
+  "Jean-Baptiste|B": "img/direct/jean-baptiste-b.jpg"
  },
  "recents": [
+  {
+   "qui": "Jean-Baptiste|B",
+   "url": "img/direct/jean-baptiste-b.jpg",
+   "date": "2026-12-02T17:06:42.548Z"
+  },
+  {
+   "qui": "Esteban|G",
+   "url": "img/direct/esteban-g.jpg",
+   "date": "2026-12-02T14:23:52.903Z"
+  },
+  {
+   "qui": "Daniela|V",
+   "url": "img/direct/daniela-v.jpg",
+   "date": "2026-12-02T09:13:36.030Z"
+  },
   {
    "qui": "Kevin|M",
    "url": "img/direct/kevin-m.jpg",
    "date": "2026-12-01T20:58:49.806Z"
-  },
-  {
-   "qui": "Pauline|M",
-   "url": "img/direct/pauline-m.jpg",
-   "date": "2026-12-01T16:40:50.746Z"
-  },
-  {
-   "qui": "Fayçal|M",
-   "url": "img/direct/faycal-m.jpg",
-   "date": "2026-12-01T10:40:05.514Z"
-  },
-  {
-   "qui": "Sylviane|H",
-   "url": "img/direct/sylviane-h.jpg",
-   "date": "2026-12-01T10:38:03.708Z"
   }
  ],
  "fleches": [
@@ -92,8 +95,16 @@
   {
    "qui": "Ludovic|G",
    "date": "2026-12-01T13:46:24.468Z"
+  },
+  {
+   "qui": "Daniela|V",
+   "date": "2026-12-02T09:14:44.120Z"
+  },
+  {
+   "qui": "Esteban|G",
+   "date": "2026-12-02T14:06:03.685Z"
   }
  ],
  "plus": [],
- "maj": "2026-12-02T03:56:14.000Z"
+ "maj": "2026-12-03T00:17:22.000Z"
 }
