@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Validation des photos du jour J</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--fond:#f3f5f7;--papier:#fff;--encre:#16222e;--doux:#5b6878;--ligne:#d4dbe2;--seine:#1d4f8a;--casa:#b4532a;--ok:#24814f;--no:#b23a3a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#16222e;color:#fff;padding:18px 16px}
+header h1{margin:0;font-family:Georgia,serif;font-size:1.6rem}
+header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+main{max-width:1100px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.onglets{display:flex;gap:8px;flex-wrap:wrap}
+.onglets button{border:1px solid var(--ligne);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.onglets button[aria-pressed="true"]{background:#16222e;color:#fff}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ph{background:var(--papier);border:1px solid var(--ligne);border-left:5px solid #c9a24a;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph.publiee{border-left-color:var(--ok)}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eee}
+.ph .t{padding:8px 10px;font-size:.85rem;display:flex;flex-direction:column;gap:2px}
+.ph .t b{font-size:.9rem}
+.ph .a{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}
+.ph .a button,.ph .a a{border:0;border-radius:8px;padding:7px 10px;font:inherit;font-weight:700;cursor:pointer;font-size:.85rem;text-decoration:none}
+.pub{background:var(--ok);color:#fff}.ref{background:#f6e0e0;color:var(--no)}.ret{background:#eee;color:#333}.voir{background:#e3ecf7;color:var(--seine)}
+.msg{padding:10px 14px;border-radius:8px;background:#fff;border:1px solid var(--ligne)}
+.vide{color:var(--doux);font-style:italic}
+h2{margin:6px 0 0;font-family:Georgia,serif;font-size:1.2rem}
+</style>
+</head>
+<body>
+<header><h1>Photos du jour J — validation</h1><p>Page privée d'Henri. Les photos déposées par les invités attendent ici ; « Publier » les met dans la galerie du site.</p></header>
+<main>
+  <div class="onglets"><button data-f="seine" aria-pressed="true">20 ans sur la Seine</button><button data-f="casa" aria-pressed="false">De Casablanca au cochonnet</button><button id="rafr">🔄 Rafraîchir</button></div>
+  <p class="msg" id="msg">Chargement…</p>
+  <h2>En attente de validation</h2>
+  <div class="grille" id="attente"></div>
+  <h2>Publiées</h2>
+  <div class="grille" id="publiees"></div>
+</main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec';
+const CLE = new URLSearchParams(location.hash.slice(1)).get('cle') || '';
+let fete = new URLSearchParams(location.hash.slice(1)).get('fete') || 'seine';
+const $ = s => document.querySelector(s), esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dt = s => s ? new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+function carte(p) {
+  const img = p.apercu || p.mini;
+  return '<div class="ph ' + p.statut + '"><img src="' + esc(img) + '" alt="" loading="lazy"><div class="t"><b>' + esc(p.nom || 'Sans nom') + '</b>' + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '<span style="color:#5b6878">' + dt(p.date) + '</span></div><div class="a">' +
+    (p.statut === 'attente' ? '<button class="pub" data-a="publier" data-id="' + p.id + '">✓ Publier</button><button class="ref" data-a="refuser" data-id="' + p.id + '">✕ Refuser</button>' : '<button class="ret" data-a="retirer" data-id="' + p.id + '">Retirer</button>') +
+    '<a class="voir" href="https://drive.google.com/file/d/' + p.id + '/view" target="_blank" rel="noopener">Voir</a></div></div>';
+}
+async function charger() {
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === fete));
+  if (!CLE) { $('#msg').textContent = 'Clé manquante : ouvrez cette page depuis le lien privé.'; return; }
+  $('#msg').textContent = 'Chargement…';
+  try {
+    const d = await fetch(API + '?jourj=admin&fete=' + fete + '&cle=' + encodeURIComponent(CLE) + '&t=' + Date.now()).then(r => r.json());
+    if (!d.ok) { $('#msg').textContent = d.erreur === 'cle' ? 'Clé refusée.' : 'Erreur : ' + d.erreur; return; }
+    const A = d.photos.filter(p => p.statut === 'attente'), P = d.photos.filter(p => p.statut === 'publiee');
+    $('#msg').textContent = A.length + ' photo(s) en attente · ' + P.length + ' publiée(s) · mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    $('#attente').innerHTML = A.map(carte).join('') || '<p class="vide">Aucune photo en attente.</p>';
+    $('#publiees').innerHTML = P.map(carte).join('') || '<p class="vide">Aucune photo publiée.</p>';
+    document.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+      b.disabled = true; b.textContent = '…';
+      try { const r = await fetch(API + '?jourj=' + b.dataset.a + '&id=' + encodeURIComponent(b.dataset.id) + '&cle=' + encodeURIComponent(CLE) + '&t=' + Date.now()).then(x => x.json()); if (!r.ok) $('#msg').textContent = 'Échec : ' + r.erreur; } catch (e) { }
+      charger();
+    });
+  } catch (e) { $('#msg').textContent = 'Lecture impossible pour l\'instant.'; }
+}
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fete = b.dataset.f; charger(); });
+$('#rafr').onclick = charger;
+charger(); setInterval(charger, 120000);
+</script>
+</body>
+</html>
