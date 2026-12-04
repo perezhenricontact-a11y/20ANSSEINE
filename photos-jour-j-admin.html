@@ -35,6 +35,7 @@ h2{margin:6px 0 0;font-family:Georgia,serif;font-size:1.2rem}
 <main>
   <div class="onglets"><button data-f="seine" aria-pressed="true">20 ans sur la Seine</button><button data-f="casa" aria-pressed="false">De Casablanca au cochonnet</button><button id="rafr">🔄 Rafraîchir</button></div>
   <p class="msg" id="msg">Chargement…</p>
+  <div id="cle-box" hidden style="display:flex;gap:8px;flex-wrap:wrap"><input id="cle-in" type="password" placeholder="Clé privée" style="flex:1 1 220px;padding:9px 12px;border:1px solid #d4dbe2;border-radius:8px;font:inherit"><button id="cle-ok" style="border:0;border-radius:8px;padding:9px 14px;background:#16222e;color:#fff;font:inherit;font-weight:700;cursor:pointer">Ouvrir</button></div>
   <h2>En attente de validation</h2>
   <div class="grille" id="attente"></div>
   <h2>Publiées</h2>
@@ -42,8 +43,11 @@ h2{margin:6px 0 0;font-family:Georgia,serif;font-size:1.2rem}
 </main>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec';
-const CLE = new URLSearchParams(location.hash.slice(1)).get('cle') || '';
-let fete = new URLSearchParams(location.hash.slice(1)).get('fete') || 'seine';
+const H = new URLSearchParams(location.hash.slice(1));
+let CLE = H.get('cle') || H.get('seine') || '';
+try { if (CLE) localStorage.setItem('jj-cle', CLE); else CLE = localStorage.getItem('jj-cle') || ''; } catch (e) { }
+if (H.get('cle') || H.get('seine')) history.replaceState(null, '', location.pathname);   // la clé ne reste pas dans l'adresse
+let fete = (new URLSearchParams(location.hash.slice(1)).get('fete') === 'casa') ? 'casa' : 'seine';
 const $ = s => document.querySelector(s), esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const dt = s => s ? new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 function carte(p) {
@@ -54,7 +58,8 @@ function carte(p) {
 }
 async function charger() {
   document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === fete));
-  if (!CLE) { $('#msg').textContent = 'Clé manquante : ouvrez cette page depuis le lien privé.'; return; }
+  if (!CLE) { $('#cle-box').hidden = false; $('#msg').textContent = 'Saisissez votre clé privée (celle de la page « Photos des invités ») : elle est retenue sur cet appareil.'; return; }
+  $('#cle-box').hidden = true;
   $('#msg').textContent = 'Chargement…';
   try {
     const d = await fetch(API + '?jourj=admin&fete=' + fete + '&cle=' + encodeURIComponent(CLE) + '&t=' + Date.now()).then(r => r.json());
@@ -72,6 +77,7 @@ async function charger() {
 }
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fete = b.dataset.f; charger(); });
 $('#rafr').onclick = charger;
+$('#cle-ok').onclick = () => { CLE = $('#cle-in').value.trim(); try { localStorage.setItem('jj-cle', CLE); } catch (e) { } charger(); };
 charger(); setInterval(charger, 120000);
 </script>
 </body>
