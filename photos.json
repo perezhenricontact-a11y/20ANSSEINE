@@ -416,8 +416,14 @@
    "statut": "oui"
   },
   {
+   "avecPrenom": "Laurence",
+   "avecVient": true,
    "cle": "david-p",
-   "statut": "attente"
+   "photoDuo": "seine20/david-p-duo.jpg",
+   "quand": "Dès les vœux, à 10 h",
+   "quandAcc": "Dès les vœux, à 10 h",
+   "recu": "2026-12-04T15:45:12.090Z",
+   "statut": "oui"
   },
   {
    "avecVient": false,
