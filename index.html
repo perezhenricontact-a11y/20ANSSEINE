@@ -1005,8 +1005,134 @@ footer small{opacity:.7}
       <div id="albums"></div>
       <div class="card" style="margin:22px 0 30px">
         <div class="eyebrow" style="font-size:1.6rem">Vos photos du jour J</div>
-        <p class="lead" style="font-size:1rem;margin:6px 0 10px">Glissez vos photos de la fête sur la page « Photos du jour J » : elles rejoignent la galerie après validation.</p>
-        <p style="margin:0 0 12px"><a class="btn btn-primary" href="https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j.html" target="_blank" rel="noopener">📷 Déposer mes photos du jour J</a></p>
+        <p class="lead" style="font-size:1rem;margin:6px 0 10px">Glissez vos photos de la fête ici, ou n'importe où sur le site : elles rejoignent la galerie après validation.</p>
+        <div class="jj" id="jjd" data-fete="seine">
+          <div id="jj-form">
+            <label class="jj-zone" for="jj-choix"><b>📷 Glissez vos photos du jour J ici</b><span>ou touchez ici pour les choisir · plusieurs à la fois · vous pouvez aussi les lâcher n'importe où sur le site, ou les coller (Ctrl+V)</span></label>
+            <input type="file" id="jj-choix" accept="image/*" multiple class="jj-cache">
+            <div class="jj-file" id="jj-file"></div>
+            <div class="jj-champs"><input id="jj-nom" maxlength="60" autocomplete="name" placeholder="Votre prénom et nom" aria-label="Votre prénom et nom"><input id="jj-legende" maxlength="140" placeholder="Une légende (facultatif)" aria-label="Une légende (facultatif)"></div>
+            <label class="jj-accord"><input type="checkbox" id="jj-accord"><span>J'accepte que ces photos soient publiées dans la galerie de la fête, visible par les invités, après validation par Stéphanie et Henri.</span></label>
+            <button type="button" class="jj-envoyer" id="jj-envoyer" disabled>Envoyer ma photo</button>
+            <p class="jj-aide" id="jj-aide" aria-live="polite"></p>
+            <p class="jj-msg" id="jj-msg" hidden></p>
+          </div>
+          <p class="jj-titre" id="jj-titre" hidden>Photos du jour J déjà publiées</p>
+          <div class="jj-galerie" id="jj-galerie"></div>
+          <p class="jj-lien" id="jj-copie" hidden><a class="btn btn-primary" href="https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j.html" target="_blank" rel="noopener">📷 Déposer mes photos du jour J</a> (s'ouvre sur le site public)</p>
+          <p class="jj-lien" id="jj-autre"><a href="https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j.html" target="_blank" rel="noopener">Ouvrir la page de dépôt seule ↗</a></p>
+        </div>
+        <style>
+        /* Dépôt des photos du jour J, intégré à l'onglet Photos (même service que la page photos-jour-j.html) */
+        .jj{display:grid;gap:10px;text-align:left;--jj-a:#13294b;--jj-b:#c69b3b}
+        .jj[data-fete=casa]{--jj-a:#b4532a;--jj-b:#1f6f6b}
+        #jj-form{display:grid;gap:10px}
+        .jj-zone{display:block;border:3px dashed var(--jj-b);border-radius:16px;padding:22px 14px;text-align:center;background:#fff;color:#1f2430;cursor:pointer;transition:.15s}
+        .jj-zone.sur,.jj-zone:hover{border-color:var(--jj-a);background:#fffaf0}
+        .jj-zone b{display:block;font-size:1.12rem;color:var(--jj-a)}
+        .jj-zone span{font-size:.9rem;color:#5b6270}
+        .jj-cache{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+        .jj-file,.jj-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+        .jj-it{position:relative;border-radius:10px;overflow:hidden;border:1px solid #ddd5c6;background:#fff}
+        .jj-it img,.jj-galerie img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+        .jj-it span{position:absolute;left:0;right:0;bottom:0;font-size:.72rem;font-weight:700;padding:2px 6px;background:rgba(0,0,0,.6);color:#fff}
+        .jj-it span.ok{background:#2f8a5b}.jj-it span.err{background:#b23a3a}
+        .jj-it button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+        .jj-champs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        @media(max-width:560px){.jj-champs{grid-template-columns:1fr}}
+        .jj-champs input{font:inherit;padding:10px 12px;border:1px solid #ddd5c6;border-radius:10px;background:#fff;color:#1f2430;min-width:0;width:100%}
+        .jj-accord{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;padding:4px}
+        .jj-accord input{margin-top:4px;width:18px;height:18px;flex:none}
+        .jj-envoyer{justify-self:start;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--jj-a);color:#fff}
+        .jj-envoyer:disabled{opacity:.5;cursor:not-allowed}
+        .jj-aide{margin:0;font-size:.9rem;color:#5b6270}
+        .jj-aide.fort{background:#fdebc8;color:#7a4b00;border:2px solid #e0a11b;border-radius:10px;padding:9px 12px;font-weight:700}
+        .jj-msg{margin:0;border-radius:10px;padding:9px 12px;font-weight:700}
+        .jj-msg.ok{background:#ddf1e5;color:#2f8a5b}.jj-msg.err{background:#f6e0e0;color:#b23a3a}
+        .jj-manque{outline:3px solid #e0a11b;outline-offset:2px;border-radius:8px}
+        .jj-galerie a{border-radius:10px;overflow:hidden;border:1px solid #ddd5c6;display:block}
+        .jj-titre{margin:4px 0 0;font-weight:800;color:var(--jj-a)}
+        .jj-lien{margin:0;font-size:.88rem}
+        .jj [hidden]{display:none!important}
+        .jj-voile{position:fixed;inset:10px;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;border:5px dashed #fff;border-radius:22px;background:rgba(19,41,75,.9);color:#fff;font:700 1.5rem/1.3 Georgia,serif;pointer-events:none}
+        .jj-voile.vu{display:flex}
+        </style>
+        <script>
+        /* Dépôt des photos du jour J depuis le site lui-même : on lâche les photos sur la zone, ou n'importe où sur le site (hors formulaire) ;
+           le site ouvre alors l'onglet Photos. Publication après validation. Dans la copie Claude (qui ne peut pas joindre Google), seul le lien reste. */
+        (function () {
+          var R = document.getElementById('jjd'); if (!R) return;
+          var API = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec', FETE = R.getAttribute('data-fete'), TU = FETE === 'casa';
+          var q = function (s) { return R.querySelector(s); }, file = [], esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+          if (!/(^|\.)github\.io$/.test(location.hostname) && location.hostname !== 'localhost') { q('#jj-form').hidden = true; q('#jj-autre').hidden = true; q('#jj-copie').hidden = false; return; }
+          var voile = document.createElement('div'); voile.className = 'jj-voile'; voile.textContent = (TU ? 'Lâche tes photos ici' : 'Lâchez vos photos ici') + ' : elles vont dans « Photos du jour J »'; document.body.appendChild(voile);
+          function msg(t, k) { var m = q('#jj-msg'); m.hidden = !t; m.textContent = t || ''; m.className = 'jj-msg ' + (k || ''); }
+          function etat() {
+            var n = file.filter(function (f) { return f.st === 'pret' || f.st === 'erreur'; }).length, manque = [];
+            if (!n) manque.push('choisir au moins une photo'); if (!q('#jj-nom').value.trim()) manque.push(TU ? 'indiquer ton nom' : 'indiquer votre nom'); if (!q('#jj-accord').checked) manque.push('cocher la case d\'accord');
+            var b = q('#jj-envoyer'), a = q('#jj-aide'); b.disabled = manque.length > 0; b.textContent = n > 1 ? 'Envoyer mes ' + n + ' photos' : 'Envoyer ma photo';
+            a.className = n && manque.length ? 'jj-aide fort' : 'jj-aide';
+            a.textContent = n && manque.length ? '⚠ ' + (n > 1 ? n + ' photos prêtes, pas encore envoyées' : 'Photo prête, pas encore envoyée') + '. Il reste à ' + manque.join(' et à ') + ', puis à appuyer sur « ' + b.textContent + ' ».' : n ? (TU ? 'Tout est prêt : appuie sur « ' : 'Tout est prêt : appuyez sur « ') + b.textContent + ' ».' : '';
+            q('#jj-nom').classList.toggle('jj-manque', n > 0 && !q('#jj-nom').value.trim()); q('.jj-accord').classList.toggle('jj-manque', n > 0 && !q('#jj-accord').checked);
+          }
+          function reduire(f) { return new Promise(function (res, rej) { var url = URL.createObjectURL(f), im = new Image(); im.onload = function () { try { var k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86)); } catch (e) { URL.revokeObjectURL(url); rej(e); } }; im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('illisible')); }; im.src = url; }); }
+          function dessiner() {
+            q('#jj-file').innerHTML = file.map(function (f, i) { return '<div class="jj-it"><img src="' + f.data + '" alt=""><span class="' + (f.st === 'envoye' ? 'ok' : f.st === 'erreur' ? 'err' : '') + '">' + ({ pret: 'Prête', envoi: 'Envoi…', envoye: 'Reçue ✓', erreur: 'Échec' })[f.st] + '</span>' + (f.st === 'pret' || f.st === 'erreur' ? '<button type="button" data-i="' + i + '" aria-label="Retirer">✕</button>' : '') + '</div>'; }).join('');
+            Array.prototype.forEach.call(q('#jj-file').querySelectorAll('button'), function (b) { b.onclick = function () { file.splice(+b.getAttribute('data-i'), 1); dessiner(); etat(); }; });
+          }
+          function montrer() { if (location.hash !== '#photos') location.hash = '#photos'; setTimeout(function () { try { q('#jj-file').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } }, 450); }
+          async function ajouter(liste) {
+            msg(''); var avant = file.length;
+            for (var i = 0; i < liste.length; i++) { var f = liste[i];
+              if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name || '')) { msg('« ' + f.name + ' » n\'est pas une photo.', 'err'); continue; }
+              if (file.length >= 30) { msg('30 photos au plus par envoi.', 'err'); break; }
+              try { file.push({ data: await reduire(f), st: 'pret' }); dessiner(); } catch (e) { msg('La photo « ' + f.name + ' » n\'a pas pu être lue par ce navigateur (format HEIC ?). Un JPEG ou une capture d\'écran passera.', 'err'); }
+            }
+            etat(); if (file.length > avant) montrer();
+          }
+          async function recevoir(d) {
+            var l = Array.prototype.slice.call(d.files || []);
+            if (!l.length && d.items) l = Array.prototype.slice.call(d.items).filter(function (i) { return i.kind === 'file'; }).map(function (i) { return i.getAsFile(); }).filter(Boolean);
+            var html = d.getData ? d.getData('text/html') || '' : '', uri = d.getData ? d.getData('text/uri-list') || d.getData('text/plain') || '' : '';
+            if (l.length) return ajouter(l);
+            var m = /<img[^>]+src=["']([^"']+)["']/i.exec(html), url = (m && m[1]) || uri.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) { return /^(https?:|data:image\/)/.test(x); })[0];
+            if (url) { try { var b = await fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }); if (/^image\//.test(b.type)) return ajouter([new File([b], 'image.' + (b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'), { type: b.type })]); } catch (e) { } }
+            montrer(); msg('Cette image vient d\'une page web ou d\'une messagerie : il faut d\'abord l\'enregistrer sur l\'appareil, puis la glisser depuis le dossier.', 'err');
+          }
+          var interne = false, survol = 0;
+          function fichiers(e) { var t = e.dataTransfer && e.dataTransfer.types; return !interne && !!t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
+          function libre(e) { return !(e.target && e.target.closest && e.target.closest('form')); }
+          function fin() { survol = 0; voile.classList.remove('vu'); q('.jj-zone').classList.remove('sur'); }
+          window.addEventListener('dragstart', function () { interne = true; });
+          window.addEventListener('dragend', function () { interne = false; });
+          window.addEventListener('dragenter', function (e) { if (!fichiers(e)) return; survol++; voile.classList.add('vu'); q('.jj-zone').classList.add('sur'); });
+          window.addEventListener('dragover', function (e) { if (!fichiers(e) || !libre(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+          window.addEventListener('dragleave', function () { survol = Math.max(0, survol - 1); if (!survol) fin(); });
+          window.addEventListener('drop', function (e) { var ok = fichiers(e) && libre(e); fin(); interne = false; if (!ok) return; e.preventDefault(); recevoir(e.dataTransfer); });
+          document.addEventListener('paste', function (e) { if (!R.offsetParent) return; var l = Array.prototype.slice.call((e.clipboardData && e.clipboardData.files) || []); if (l.length) { e.preventDefault(); ajouter(l); } });
+          q('#jj-choix').onchange = function () { ajouter(Array.prototype.slice.call(this.files)); this.value = ''; };
+          try { q('#jj-nom').value = localStorage.getItem('jj-nom') || ''; } catch (e) { }
+          ['input', 'change'].forEach(function (t) { q('#jj-nom').addEventListener(t, etat); q('#jj-accord').addEventListener(t, etat); });
+          q('#jj-envoyer').onclick = async function () {
+            var b = q('#jj-envoyer'); b.disabled = true; msg(TU ? 'Envoi en cours… garde la page ouverte.' : 'Envoi en cours… gardez la page ouverte.');
+            var ok = 0, ko = 0, L = file.filter(function (x) { return x.st === 'pret' || x.st === 'erreur'; });
+            for (var i = 0; i < L.length; i++) { var f = L[i]; f.st = 'envoi'; dessiner();
+              try { var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'jourjDepot', fete: FETE, nom: q('#jj-nom').value.trim(), legende: q('#jj-legende').value.trim(), image: f.data }) }).then(function (x) { return x.json(); });
+                if (r && r.ok) { f.st = 'envoye'; ok++; } else { f.st = 'erreur'; ko++; msg((r && r.erreur) || 'Envoi refusé.', 'err'); } } catch (e) { f.st = 'erreur'; ko++; }
+              dessiner(); }
+            if (ok) { try { localStorage.setItem('jj-nom', q('#jj-nom').value.trim()); } catch (e) { } msg('Merci ! ' + ok + ' photo' + (ok > 1 ? 's reçues' : ' reçue') + '. Elle' + (ok > 1 ? 's apparaîtront' : ' apparaîtra') + ' dans la galerie après validation.' + (ko ? ' ' + ko + ' envoi(s) en échec : à renvoyer.' : ''), ko ? 'err' : 'ok'); }
+            else if (ko) msg('L\'envoi n\'a pas abouti : connexion à vérifier, puis nouvel essai.', 'err');
+            etat();
+          };
+          async function galerie() {
+            if (!R.offsetParent || document.hidden) return;
+            try { var d = await fetch(API + '?jourj=liste&fete=' + FETE + '&t=' + Date.now()).then(function (r) { return r.json(); }), P = (d && d.photos) || [];
+              q('#jj-titre').hidden = !P.length;
+              q('#jj-galerie').innerHTML = P.map(function (p) { return '<a href="' + esc(p.grande) + '" target="_blank" rel="noopener" title="' + esc([p.legende, p.nom].filter(Boolean).join(' · ')) + '"><img src="' + esc(p.mini) + '" alt="' + esc(p.legende || 'Photo du jour J') + '" loading="lazy"></a>'; }).join(''); } catch (e) { }
+          }
+          etat(); setTimeout(galerie, 800); window.addEventListener('hashchange', function () { setTimeout(galerie, 600); }); setInterval(galerie, 60000);
+        })();
+        </script>
         <p class="lead" style="font-size:.92rem;margin:6px 0 0">Pour les vidéos, envoyez-les par mail à <span style="user-select:all">perez.henri.contact@gmail.com</span>, objet « SEINE-20 PHOTO JOUR J » et le nom de l'album (mairie, trajet, bateau ou commémoration). Nous les trions, puis elles apparaissent ici, téléchargeables par tous les invités. Pas encore répondu ? <a href="#reponse">Je réponds</a> · l'invitation est sur <a href="#invitation">l'onglet Invitation</a>.</p>
       </div>
       <div class="section-head" style="margin-top:8px">
