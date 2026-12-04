@@ -145,7 +145,7 @@ async function galerie() {
   } catch (e) { }
 }
 $('#loupe').onclick = e => { if (e.target.tagName !== 'IMG' && e.target.tagName !== 'A') $('#loupe').classList.remove('ouverte'); };
-galerie(); setInterval(galerie, 60000);
+galerie(); setInterval(() => { if (!document.hidden) galerie(); }, 30000); document.addEventListener("visibilitychange", () => { if (!document.hidden) galerie(); });
 </script>
 </body>
 </html>
