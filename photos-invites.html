@@ -43,6 +43,13 @@ button,input{font:inherit;color:inherit}
 .etat{font-size:.82rem;color:var(--doux);margin-top:4px;min-height:1.1em}
 .etat.err{color:var(--non);font-weight:700}.etat.ok{color:var(--ok);font-weight:700}
 .compte{color:var(--doux);font-size:.9rem}
+.liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.liens a{border:1.5px solid var(--accent);color:var(--accent);background:var(--carte);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.88rem;text-decoration:none}
+.liens a[aria-current]{background:var(--accent);color:#fff}
+.inv{cursor:default;transition:outline-color .1s}
+.inv.sur{outline:4px dashed var(--accent);outline-offset:2px;background:#fff8e6}
+.inv.choisie{box-shadow:0 0 0 3px var(--accent)}
+.astuce{background:var(--carte);border:1px dashed var(--accent);border-radius:10px;padding:9px 14px;font-size:.92rem}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -51,7 +58,13 @@ button,input{font:inherit;color:inherit}
   <header>
     <h1>Photos des invités</h1>
     <p class="sous">Ajoutez, remplacez ou retirez la photo d'une invitation. Une seule photo par personne ou par couple : la plus récente remplace l'ancienne et s'affiche sur le site dans la minute.</p>
+    <nav class="liens" aria-label="Pages de gestion des photos">
+      <a href="photos-invites.html" aria-current="page">👤 Portraits des invités</a>
+      <a id="l-jourj" href="https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j-admin.html">📷 Photos du jour J : ajouter, valider, supprimer</a>
+      <a id="l-site" target="_blank" rel="noopener" href="#">Trombinoscope sur le site ↗</a>
+    </nav>
   </header>
+  <p class="astuce"><b>Glisser-déposer :</b> faites glisser une photo depuis un dossier de l'ordinateur et lâchez-la <b>sur la fiche de l'invité</b> (elle s'entoure de pointillés). Vous pouvez aussi cliquer sur une fiche puis coller une image (Ctrl+V), ou utiliser le bouton « Ajouter une photo ». Sur téléphone : le bouton ouvre vos photos.</p>
   <div class="barre" id="fetes" role="group" aria-label="Fête"></div>
   <div class="barre">
     <input type="search" id="q" placeholder="Chercher un prénom ou un nom" aria-label="Chercher un invité">
@@ -97,6 +110,8 @@ function boutonsFetes() {
   $("#fetes").innerHTML = Object.keys(FETES).filter(k => CLES[k]).map(k => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === fete}">${esc(FETES[k].nom)}</button>`).join("");
   $("#fetes").querySelectorAll("button").forEach(b => b.onclick = () => { fete = b.dataset.f; boutonsFetes(); charger(); });
   document.body.className = fete ? FETES[fete].classe : "";
+  $("#l-jourj").href = "https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j-admin.html" + (fete ? "#fete=" + fete : "");
+  $("#l-site").href = fete ? FETES[fete].site : "#";
 }
 async function charger() {
   if (!fete) { $("#liste").innerHTML = ""; $("#compte").textContent = ""; message("Cette page est privée. Ouvrez-la avec votre lien personnel (donné par Claude ou depuis « Gestion des invités ») : il enregistre l'accès sur cet appareil.", "err"); return; }
@@ -113,7 +128,7 @@ function afficher() {
   const L = LISTE.filter(i => (!sansPhoto || !i.photo) && (!q || norm(i.nom + " " + (i.avec || "")).includes(q)))
     .sort((a, b) => norm(a.nom).localeCompare(norm(b.nom), "fr"));
   const avec = LISTE.filter(i => i.photo).length;
-  $("#compte").textContent = `${FETES[fete].court} : ${LISTE.length} invitations · ${avec} avec photo · ${LISTE.length - avec} sans photo` + (L.length !== LISTE.length ? ` · ${L.length} affichées` : "");
+  $("#compte").textContent = `${FETES[fete].court} : ${LISTE.length} invitations · ${avec} avec photo · ${LISTE.length - avec} sans photo` + (L.length !== LISTE.length ? ` · ${L.length} affichées` : "") + ` · mis à jour à ${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
   $("#liste").innerHTML = L.map(i => {
     const ini = i.nom.split(/\s+/).map(x => x.charAt(0)).join("").slice(0, 2).toUpperCase(), st = LBL[i.reponse] ? i.reponse : "attente";
     return `<article class="inv" id="i-${esc(i.id)}" data-id="${esc(i.id)}">
@@ -144,7 +159,10 @@ function reduire(file) {
     im.src = url;
   });
 }
-async function envoyer(id, file) {
+const OCC = new Set();
+async function envoyer(id, file) { OCC.add(id); try { await envoyer1(id, file); } finally { OCC.delete(id); } }
+async function retirer(id, bouton) { OCC.add(id); try { await retirer1(id, bouton); } finally { OCC.delete(id); } }
+async function envoyer1(id, file) {
   const i = LISTE.find(x => x.id === id); if (!i) return;
   occupe(id, true); etat(id, "Préparation de la photo…");
   let image;
@@ -156,7 +174,7 @@ async function envoyer(id, file) {
     else { etat(id, ({ cle: "Accès refusé : lien privé à renouveler.", invitation: "Invitation introuvable.", image: "Image refusée : envoyez un JPEG ou un PNG.", taille: "Image trop lourde." })[r && r.erreur] || "Envoi refusé. Réessayez.", "err"); occupe(id, false); }
   } catch (e) { etat(id, "Envoi impossible pour l'instant (connexion ?). Vérifiez avec « Relire » avant de recommencer.", "err"); occupe(id, false); }
 }
-async function retirer(id, bouton) {
+async function retirer1(id, bouton) {
   if (bouton.dataset.sur !== "1") { bouton.dataset.sur = "1"; bouton.textContent = "Confirmer le retrait"; setTimeout(() => { if (bouton.isConnected) { bouton.dataset.sur = ""; bouton.textContent = "Retirer"; } }, 5000); return; }
   const i = LISTE.find(x => x.id === id); if (!i) return;
   occupe(id, true); etat(id, "Retrait…");
@@ -166,7 +184,10 @@ async function retirer(id, bouton) {
     else { etat(id, "Retrait refusé. Réessayez.", "err"); occupe(id, false); }
   } catch (e) { etat(id, "Retrait impossible pour l'instant.", "err"); occupe(id, false); }
 }
+let choisie = "";
+function choisir(id) { choisie = id || ""; document.querySelectorAll(".inv.choisie").forEach(x => x.classList.remove("choisie")); const c = choisie && carte(choisie); if (c) c.classList.add("choisie"); }
 $("#liste").addEventListener("click", e => {
+  const fiche = e.target.closest(".inv"); if (fiche) choisir(fiche.dataset.id);
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const id = b.closest(".inv").dataset.id;
   if (b.dataset.a === "choisir") { cible = id; const f = $("#fichier"); f.value = ""; f.click(); }
@@ -176,6 +197,56 @@ $("#fichier").addEventListener("change", e => { const f = e.target.files && e.ta
 $("#q").addEventListener("input", afficher);
 $("#f-sans").addEventListener("click", () => { sansPhoto = !sansPhoto; $("#f-sans").setAttribute("aria-pressed", sansPhoto); afficher(); });
 $("#recharger").addEventListener("click", charger);
+
+/* Glisser-déposer : la photo lâchée sur la fiche d'un invité devient sa photo. Hors d'une fiche, rien ne part (et le navigateur n'ouvre pas l'image à la place de la page). */
+const estImage = f => f && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || ""));
+function lireDepot(d) {   // à lire tout de suite : le navigateur vide ces données dès la fin du dépôt
+  let l = [...(d.files || [])];
+  if (!l.length && d.items) l = [...d.items].filter(i => i.kind === "file").map(i => i.getAsFile()).filter(Boolean);
+  const html = d.getData ? d.getData("text/html") || "" : "", uri = d.getData ? d.getData("text/uri-list") || d.getData("text/plain") || "" : "";
+  const m = /<img[^>]+src=["']([^"']+)["']/i.exec(html);
+  return { fichiers: l.filter(estImage), autres: l.length, url: (m && m[1]) || uri.split(/\r?\n/).map(x => x.trim()).find(x => /^(https?:|data:image\/)/.test(x)) || "" };
+}
+async function imageDuDepot(dep) {
+  if (dep.fichiers.length) return dep.fichiers[0];
+  if (dep.url) { try { const b = await fetch(dep.url).then(r => { if (!r.ok) throw 0; return r.blob(); }); if (/^image\//.test(b.type)) return new File([b], "image-glissee", { type: b.type }); } catch (e) { } }
+  return null;
+}
+let survolee = null;
+const ficheSous = e => (e.target && e.target.closest) ? e.target.closest(".inv") : null;
+function marquer(el) { if (survolee && survolee !== el) survolee.classList.remove("sur"); survolee = el; if (el) el.classList.add("sur"); }
+window.addEventListener("dragenter", e => { e.preventDefault(); });
+window.addEventListener("dragover", e => { e.preventDefault(); const el = ficheSous(e); marquer(el); if (e.dataTransfer) e.dataTransfer.dropEffect = el ? "copy" : "none"; });
+window.addEventListener("dragleave", e => { if (!e.relatedTarget) marquer(null); });
+window.addEventListener("drop", async e => {
+  e.preventDefault(); const el = ficheSous(e); marquer(null);
+  if (!e.dataTransfer) return;
+  const dep = lireDepot(e.dataTransfer);
+  if (!el) { message("Photo non envoyée : lâchez-la sur la fiche de l'invité concerné (la fiche s'entoure de pointillés).", "err"); return; }
+  const id = el.dataset.id; choisir(id);
+  const f = await imageDuDepot(dep);
+  if (!f) { etat(id, dep.autres ? "Ce fichier n'est pas une photo (JPEG, PNG…)." : "Cette image vient d'une page web : enregistrez-la d'abord sur l'ordinateur, puis glissez le fichier.", "err"); return; }
+  message(""); envoyer(id, f);
+});
+/* Collage (Ctrl+V) : l'image copiée va à la fiche sur laquelle vous avez cliqué. */
+document.addEventListener("paste", e => {
+  const l = [...((e.clipboardData && e.clipboardData.files) || [])].filter(estImage); if (!l.length) return;
+  e.preventDefault();
+  if (!choisie || !carte(choisie)) { message("Cliquez d'abord sur la fiche de l'invité, puis collez l'image (Ctrl+V).", "err"); return; }
+  message(""); envoyer(choisie, l[0]);
+});
+/* Relecture automatique toutes les minutes (et au retour sur la page) : les photos envoyées par les invités apparaissent sans rien faire. */
+async function relire() {
+  if (!fete || document.hidden || OCC.size || document.querySelector('[data-sur="1"]')) return;
+  try {
+    const k = fete, r = await appel(k, { action: "photoListe" });
+    if (k !== fete || OCC.size || !r || !r.ok) return;
+    const n = r.invitations || [];
+    if (JSON.stringify(n) !== JSON.stringify(LISTE)) { LISTE = n; afficher(); choisir(choisie); }
+    else { const c = $("#compte"); c.textContent = c.textContent.replace(/ · mis à jour à .*$/, "") + ` · mis à jour à ${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`; }
+  } catch (e) { }
+}
+setInterval(relire, 60000); document.addEventListener("visibilitychange", relire);
 boutonsFetes(); charger();
 </script>
 </body>
