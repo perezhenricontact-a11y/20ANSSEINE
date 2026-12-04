@@ -51,6 +51,8 @@ label.f input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid va
 .loupe button{position:absolute;top:14px;right:14px;border:0;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer}
 .loupe a{position:absolute;bottom:18px;left:50%;transform:translateX(-50%)}
 [hidden]{display:none!important}
+.cache{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.zone{display:block}
 </style>
 </head>
 <body>
@@ -62,11 +64,12 @@ label.f input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid va
 <main>
   <section class="carte">
     <h2>Déposer mes photos</h2>
-    <div class="zone" id="zone" tabindex="0" role="button" aria-label="Choisir des photos">
-      <b>📷 Glissez vos photos ici</b>
-      <span>ou touchez pour les choisir dans votre téléphone ou votre ordinateur (plusieurs à la fois)</span>
-    </div>
-    <input type="file" id="choix" accept="image/*" multiple hidden>
+    <label class="zone" id="zone" for="choix">
+      <b>📷 Touchez ici pour choisir vos photos</b>
+      <span>Sur ordinateur, vous pouvez aussi les glisser ici depuis un dossier, ou les coller (Ctrl+V). Plusieurs à la fois.</span>
+    </label>
+    <input type="file" id="choix" accept="image/*" multiple class="cache">
+    <p style="text-align:center;margin:10px 0 0"><label for="choix" class="btn leger">Choisir dans mes photos</label></p>
     <div class="file" id="file"></div>
     <div class="champs">
       <label class="f">Votre prénom et nom<input id="nom" maxlength="60" autocomplete="name" placeholder="ex. Marie Dupont"></label>
@@ -74,6 +77,7 @@ label.f input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid va
     </div>
     <label class="accord"><input type="checkbox" id="accord"><span>J'accepte que ces photos soient publiées dans la galerie de la fête, visible par les invités, après validation par Stéphanie et Henri.</span></label>
     <button class="btn" id="envoyer" type="button" disabled>Envoyer mes photos</button>
+    <p id="aide" style="margin:8px 0 0;color:var(--doux);font-size:.9rem"></p>
     <p class="msg" id="msg" hidden></p>
   </section>
   <section class="carte">
@@ -87,7 +91,12 @@ label.f input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid va
 const API = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec', FETE = 'seine';
 const $ = s => document.querySelector(s), file = [];
 let n = 0;
-function etat() { $('#envoyer').disabled = !(file.some(f => f.st === 'pret') && $('#nom').value.trim() && $('#accord').checked); }
+function etat() {
+  const n = file.filter(f => f.st === 'pret' || f.st === 'erreur').length, manque = [];
+  if (!n) manque.push('choisir au moins une photo'); if (!$('#nom').value.trim()) manque.push('indiquer votre nom'); if (!$('#accord').checked) manque.push('cocher l\'accord');
+  $('#envoyer').disabled = manque.length > 0; $('#envoyer').textContent = n > 1 ? 'Envoyer mes ' + n + ' photos' : 'Envoyer ma photo';
+  $('#aide').textContent = manque.length ? 'Pour envoyer : ' + manque.join(', ') + '.' : '';
+}
 function msg(t, k) { const m = $('#msg'); m.hidden = !t; m.textContent = t || ''; m.className = 'msg ' + (k || ''); }
 function reduire(f) {
   return new Promise((res, rej) => {
@@ -104,20 +113,19 @@ function dessiner() {
 async function ajouter(liste) {
   msg('');
   for (const f of liste) {
-    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)) continue;
+    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)) { msg('« ' + f.name + ' » n\'est pas une photo.', 'err'); continue; }
     if (file.length >= 30) { msg('30 photos au plus par envoi.', 'err'); break; }
     try { const d = await reduire(f); file.push({ data: d, apercu: d, st: 'pret' }); dessiner(); }
-    catch (e) { msg('Une photo n\'a pas pu être lue (' + f.name + '). Essayez en JPEG.', 'err'); }
+    catch (e) { msg('La photo « ' + f.name + ' » n\'a pas pu être lue par ce navigateur (format HEIC ?). Sur iPhone : Réglages › Appareil photo › Formats › « Le plus compatible », ou envoyez une capture d\'écran.', 'err'); }
   }
   etat();
 }
 const zone = $('#zone'), choix = $('#choix');
-zone.onclick = () => choix.click();
-zone.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choix.click(); } };
 choix.onchange = () => { ajouter([...choix.files]); choix.value = ''; };
 ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('sur'); }));
 ['dragleave', 'drop'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.remove('sur'); }));
-zone.addEventListener('drop', e => ajouter([...(e.dataTransfer.files || [])]));
+zone.addEventListener('drop', e => { const l = [...(e.dataTransfer.files || [])]; if (l.length) ajouter(l); else msg('Cette image vient d\'une page web ou d\'une messagerie : enregistrez-la d\'abord sur votre appareil, puis choisissez-la ou glissez-la depuis votre dossier.', 'err'); });
+document.addEventListener('dragover', e => e.preventDefault()); document.addEventListener('drop', e => { if (!zone.contains(e.target)) { e.preventDefault(); const l = [...(e.dataTransfer.files || [])]; if (l.length) ajouter(l); } });
 document.addEventListener('paste', e => { const l = [...(e.clipboardData && e.clipboardData.files || [])]; if (l.length) ajouter(l); });
 ['input', 'change'].forEach(t => { $('#nom').addEventListener(t, etat); $('#accord').addEventListener(t, etat); });
 $('#envoyer').onclick = async () => {
@@ -145,7 +153,7 @@ async function galerie() {
   } catch (e) { }
 }
 $('#loupe').onclick = e => { if (e.target.tagName !== 'IMG' && e.target.tagName !== 'A') $('#loupe').classList.remove('ouverte'); };
-galerie(); setInterval(() => { if (!document.hidden) galerie(); }, 30000); document.addEventListener("visibilitychange", () => { if (!document.hidden) galerie(); });
+etat(); galerie(); setInterval(() => { if (!document.hidden) galerie(); }, 30000); document.addEventListener("visibilitychange", () => { if (!document.hidden) galerie(); });
 </script>
 </body>
 </html>
