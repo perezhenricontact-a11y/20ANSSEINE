@@ -15,9 +15,21 @@
   "Kevin|M": "img/direct/kevin-m.jpg",
   "Daniela|V": "img/direct/daniela-v.jpg",
   "Esteban|G": "img/direct/esteban-g.jpg",
-  "Jean-Baptiste|B": "img/direct/jean-baptiste-b.jpg"
+  "Jean-Baptiste|B": "img/direct/jean-baptiste-b.jpg",
+  "Mathilde|B": "img/direct/mathilde-b.jpg",
+  "Céline|H": "img/direct/celine-h.jpg"
  },
  "recents": [
+  {
+   "qui": "Céline|H",
+   "url": "img/direct/celine-h.jpg",
+   "date": "2026-12-03T15:22:11.369Z"
+  },
+  {
+   "qui": "Mathilde|B",
+   "url": "img/direct/mathilde-b.jpg",
+   "date": "2026-12-03T14:35:22.496Z"
+  },
   {
    "qui": "Jean-Baptiste|B",
    "url": "img/direct/jean-baptiste-b.jpg",
@@ -27,16 +39,6 @@
    "qui": "Esteban|G",
    "url": "img/direct/esteban-g.jpg",
    "date": "2026-12-02T14:23:52.903Z"
-  },
-  {
-   "qui": "Daniela|V",
-   "url": "img/direct/daniela-v.jpg",
-   "date": "2026-12-02T09:13:36.030Z"
-  },
-  {
-   "qui": "Kevin|M",
-   "url": "img/direct/kevin-m.jpg",
-   "date": "2026-12-01T20:58:49.806Z"
   }
  ],
  "fleches": [
@@ -106,5 +108,5 @@
   }
  ],
  "plus": [],
- "maj": "2026-12-03T00:17:22.000Z"
+ "maj": "2026-12-04T01:25:17.000Z"
 }
