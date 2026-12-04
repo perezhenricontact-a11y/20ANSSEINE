@@ -37,6 +37,10 @@
    "photo": "casa60/laurent-o.jpg"
   },
   {
+   "cle": "christophe-m",
+   "photo": "casa60/christophe-m.jpg"
+  },
+  {
    "cle": "thierry-h",
    "photo": "casa60/thierry-h.jpg"
   },
@@ -246,6 +250,12 @@
    "acc": 1,
    "cle": "nicolas-v",
    "recu": "2026-12-02T02:28:23.106Z",
+   "statut": "oui"
+  },
+  {
+   "acc": 0,
+   "cle": "herve-f",
+   "recu": "2026-12-04T07:52:16.797Z",
    "statut": "oui"
   }
  ],
