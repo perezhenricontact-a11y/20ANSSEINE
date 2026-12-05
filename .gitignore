@@ -1,0 +1,3 @@
+# fichiers temporaires de Python (créés quand on lance les outils)
+__pycache__/
+*.pyc
