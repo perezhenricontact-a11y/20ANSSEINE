@@ -176,6 +176,27 @@ def secours_casa(html, releve):
     return html, []
 
 
+def scripts_invalides(html):
+    """Garde-fou : vérifie avec node (s'il est installé) que chaque script de la page reconstruite se lit sans erreur.
+    Rend le message d'erreur, ou '' si tout va bien. Exemple vécu le 05/12/2026 : un bloc ajouté à la main dans la copie,
+    puis repris par le site public, se retrouvait en double (« Identifier ... has already been declared »)."""
+    import shutil, tempfile
+    if not shutil.which('node'):
+        return ''
+    f = tempfile.NamedTemporaryFile('w', suffix='.html', delete=False, encoding='utf-8')
+    f.write(html)
+    f.close()
+    code = ("const fs=require('fs');const h=fs.readFileSync(process.argv[1],'utf8');"
+            "const re=/<script(?![^>]*src)[^>]*>([\\s\\S]*?)<\\/script>/g;let m;"
+            "while((m=re.exec(h))){if(/json/.test(m[0].slice(0,60)))continue;try{new Function(m[1])}catch(e){console.log(e.message);break}}")
+    try:
+        return subprocess.run(['node', '-e', code, f.name], capture_output=True, text=True, timeout=60).stdout.strip()[:200]
+    except Exception:
+        return ''
+    finally:
+        os.unlink(f.name)
+
+
 def synchroniser(travail, site, releve):
     cle, notes = site['cle'], []
     dossier_actuel = os.path.join(travail, 'actuel', cle)
@@ -237,6 +258,9 @@ def synchroniser(travail, site, releve):
             continue
         if chemin in actuels or (chemin.lower().endswith(MEDIAS) and chemin.count('/') >= 1):
             fichiers.setdefault(chemin, open(os.path.join(depot, chemin), 'rb').read())
+    pb = scripts_invalides(html)
+    if pb:
+        return {'site': site['nom'], 'slug': site['slug'], 'erreur': 'page reconstruite invalide, rien à publier : ' + pb, 'a_publier': []}
     a_publier = []
     for chemin, octets in sorted(fichiers.items()):
         if chemin == 'index.html':
