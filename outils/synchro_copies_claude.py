@@ -134,6 +134,48 @@ def photos_casa(html, releve, fichiers):
     return html[:m.start(1)] + json.dumps(table, ensure_ascii=False) + html[m.end(1):], []
 
 
+def secours_casa(html, releve):
+    """Casablanca : rafraîchit le « relevé de secours » de la copie (ce qu'elle affiche à l'ouverture, avant toute lecture en direct)
+    à partir du relevé public tenu à jour toutes les 30 minutes sur la branche releve (casa60-public.json)."""
+    import datetime, unicodedata
+    f = os.path.join(releve, 'casa60-public.json')
+    m = re.search(r'  const SECOURS = (\{.*\});\n', html)
+    t = re.search(r'const PHOTOS_LOCALES = (\{.*?\});', html)
+    if not (os.path.exists(f) and m and t):
+        return html, ['relevé de secours non rafraîchi (relevé public ou bloc SECOURS absent)']
+    d = json.load(open(f, encoding='utf-8'))
+    table = json.loads(t.group(1))
+    def cle(x):
+        x = ''.join(c for c in unicodedata.normalize('NFD', str(x)) if unicodedata.category(c) != 'Mn').lower()
+        return re.sub(r'[^a-z0-9]+', '-', x).strip('-')
+    loc = lambda a, b: table.get(cle(a + ' ' + str(b)[:1]), '')
+    ident = lambda u: (re.search(r'id=([^&]+)', str(u or '')) or [None, None])[1]
+    ids = {ident(p[2]): loc(p[0], p[1]) for p in d.get('photos', []) if len(p) > 2}
+    for r in d.get('reponses', []):
+        if len(r) > 8:
+            r[7] = loc(r[0], r[1]) if r[7] else ''
+            r[8] = ''
+    d['photos'] = [[p[0], p[1], loc(p[0], p[1])] for p in d.get('photos', []) if len(p) > 2 and loc(p[0], p[1])]
+    d['defi'] = [{'src': ids[ident(x.get('src'))], 'cap': x.get('cap', '')} for x in (d.get('defi') or []) if ids.get(ident(x.get('src')))]
+    try:
+        quand = datetime.datetime.fromisoformat(git('-C', releve, 'log', '-1', '--format=%cI', '--', 'casa60-public.json').strip())
+    except Exception:
+        quand = datetime.datetime.fromtimestamp(os.path.getmtime(f), datetime.timezone.utc)
+    d['ok'] = True
+    d['maj'] = quand.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    try:
+        from zoneinfo import ZoneInfo
+        q = quand.astimezone(ZoneInfo('Europe/Paris'))
+    except Exception:
+        q = quand
+    texte = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    html = html[:m.start(1)] + texte + html[m.end(1):]
+    e = re.search(r"mj\.textContent = '(Relevé du [^']+)';", html)
+    if e:
+        html = html[:e.start(1)] + 'Relevé du %s à %d h %02d · « Rafraîchir maintenant » lit les réponses en direct' % (q.strftime('%d/%m/%Y'), q.hour, q.minute) + html[e.end(1):]
+    return html, []
+
+
 def synchroniser(travail, site, releve):
     cle, notes = site['cle'], []
     dossier_actuel = os.path.join(travail, 'actuel', cle)
@@ -176,6 +218,8 @@ def synchroniser(travail, site, releve):
     fichiers = {}
     if cle == 'casa60':
         html, n = photos_casa(html, releve, fichiers)
+        html, n2 = secours_casa(html, releve)
+        n = n + n2
         notes += n
     if cle == 'evasion':
         r = os.path.join(releve, 'evasion')

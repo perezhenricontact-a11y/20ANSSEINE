@@ -131,6 +131,12 @@ def main(dossier):
         etat['seine20'].append(ligne)
     # ---- De Casablanca au cochonnet
     d = json.loads(lire(C60 + '&t=1'))
+    # relevé public complet des 60 ans, tel que le site le lit (prénoms et initiales, réponses, photos publiées), sans l'heure de lecture
+    # pour ne rien enregistrer quand rien n'a changé : il sert de « relevé de secours » aux copies Claude du site (outils/synchro_copies_claude.py)
+    try:
+        json.dump({k: v for k, v in d.items() if k != 'maj'}, open(os.path.join(dossier, 'casa60-public.json'), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    except Exception as e:  # noqa — le relevé des photos continue quoi qu'il arrive
+        print('Relevé public des 60 ans non enregistré :', e)
     vus = set()
     for p in d.get('photos', []):
         cle = slug('%s %s' % (p[0], p[1]))
