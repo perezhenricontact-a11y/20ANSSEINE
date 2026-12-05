@@ -243,7 +243,8 @@ def synchroniser(travail, site, releve):
             # on ne republie la page que si son contenu change ou si elle a été bâtie sur une autre version publique
             if MARQUE.sub('', html).rstrip('\n') == actuel_txt.rstrip('\n') and m and tete.startswith(m.group(2)):
                 continue
-        elif actuels.get(chemin) == sha(octets):
+        elif len(re.sub(r'[^0-9a-f]', '', str(actuels.get(chemin) or ''))) >= 16 and sha(octets).startswith(re.sub(r'[^0-9a-f]', '', str(actuels[chemin]))):
+            # empreinte identique (la liste des fichiers d'un artefact ne donne parfois que le début de l'empreinte)
             continue
         dest = os.path.join(travail, 'sortie', cle, chemin)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
