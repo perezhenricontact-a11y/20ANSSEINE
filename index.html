@@ -627,7 +627,7 @@ footer small{opacity:.7}
     <button class="tab" role="tab" data-tab="trombi" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M15 19c0-2.2 1.3-4 3.5-4S22 16.8 22 19"/></svg><span class="long">Trombinoscope</span><span class="court">Trombi</span></button>
     <button class="tab" role="tab" data-tab="defi" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 11h8M5 21c0-4 3-7 7-7s7 3 7 7M3 13c2 3 4 4 9 4s7-1 9-4"/></svg><span class="long">Défi photo</span><span class="court">Défi</span></button>
     <button class="tab" role="tab" data-tab="reponse" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span class="long">Je réponds</span><span class="court">Répondre</span></button>
-    <button class="tab" role="tab" data-tab="photos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg><span class="long">Photos &amp; vidéos</span><span class="court">Photos</span></button>
+    <button class="tab" role="tab" data-tab="photos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg><span class="long">Album photo</span><span class="court">Album</span></button>
     <button class="tab" role="tab" data-tab="surprise" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-3-1-5-4-3-5s3 2 3 5c0-3 1-6 3-5s-1 4-3 5"/></svg>Surprise</button>
     <button class="tab" role="tab" data-tab="hotels" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18V8M3 14h18v4M21 14v-3a2 2 0 00-2-2h-8v5M7 11a2 2 0 110-4 2 2 0 010 4z"/></svg>Hôtels</button>
     <span class="jj" id="jj" aria-live="off"></span>
@@ -998,48 +998,79 @@ footer small{opacity:.7}
     <section class="panel" id="panel-photos" role="tabpanel" hidden>
       <div class="section-head">
         <div class="eyebrow">Carnet de bord</div>
-        <h2>Photos &amp; vidéos</h2>
-        <p class="lead">Le jour J en quatre albums, mairie, trajet, bateau et commémoration, remplis après le 20 mars 2027 avec vos photos et les nôtres. Chaque photo se télécharge d'un clic, chaque album en entier. En attendant : vingt ans d'images.</p>
+        <h2>L'album photo</h2>
+        <p class="lead">Avant, pendant et après la fête : toutes vos photos et vidéos au même endroit. Déposez-les ci-dessous ; elles apparaissent dans l'album dès que Stéphanie et Henri les ont validées.</p>
       </div>
-      <div class="album-tools"><span class="badge" id="albums-etat">Les albums se rempliront après la croisière</span><button class="btn btn-ghost" type="button" id="dl-all" hidden>Tout télécharger (.zip)</button></div>
-      <div id="albums"></div>
-      <div class="card" style="margin:22px 0 30px">
-        <div class="eyebrow" style="font-size:1.6rem">Vos photos du jour J</div>
-        <p class="lead" style="font-size:1rem;margin:6px 0 10px">Glissez vos photos de la fête ici, ou n'importe où sur le site : elles rejoignent la galerie après validation.</p>
-        <div class="jj" id="jjd" data-fete="seine">
-          <div id="jj-form">
-            <label class="jj-zone" for="jj-choix"><b>📷 Glissez vos photos du jour J ici</b><span>ou touchez ici pour les choisir · plusieurs à la fois · vous pouvez aussi les lâcher n'importe où sur le site, ou les coller (Ctrl+V)</span></label>
-            <input type="file" id="jj-choix" accept="image/*" multiple class="jj-cache">
+      <div class="card" style="margin:0 0 30px">
+        <div class="jj" id="jjd" data-fete="seine" data-date="2027-03-20">
+          <div class="jja">
+            <div class="jja-tete"><b class="jja-titre">📸 L'album</b><span class="jja-filtres" id="jja-filtres"></span></div>
+            <div class="jja-grille" id="jja-grille"></div>
+            <p class="jja-vide" id="jja-vide">L'album est encore vide : déposez la première photo ou vidéo ci-dessous !</p>
+          </div>
+          <div class="jjf" id="jj-form">
+            <b class="jjf-titre">➕ Ajouter vos photos et vidéos</b>
+            <label class="jj-zone" for="jj-choix"><b>📷🎬 Glissez vos photos et vidéos ici</b><span>ou touchez ici pour les choisir · plusieurs à la fois · vous pouvez aussi les lâcher n'importe où sur le site, ou les coller (Ctrl+V)</span></label>
+            <input type="file" id="jj-choix" accept="image/*,video/*" multiple class="jj-cache">
             <div class="jj-file" id="jj-file"></div>
+            <div class="jj-moments" role="radiogroup" aria-label="Moment">
+              <span>C'était :</span>
+              <label><input type="radio" name="jj-moment" value="avant"><span>avant la fête</span></label>
+              <label><input type="radio" name="jj-moment" value="jour"><span>le jour J</span></label>
+              <label><input type="radio" name="jj-moment" value="apres"><span>après la fête</span></label>
+            </div>
             <div class="jj-champs"><input id="jj-nom" maxlength="60" autocomplete="name" placeholder="Votre prénom et nom" aria-label="Votre prénom et nom"><input id="jj-legende" maxlength="140" placeholder="Une légende (facultatif)" aria-label="Une légende (facultatif)"></div>
-            <label class="jj-accord"><input type="checkbox" id="jj-accord"><span>J'accepte que ces photos soient publiées dans la galerie de la fête, visible par les invités, après validation par Stéphanie et Henri.</span></label>
-            <button type="button" class="jj-envoyer" id="jj-envoyer" disabled>Envoyer ma photo</button>
+            <label class="jj-accord"><input type="checkbox" id="jj-accord"><span>J'accepte que ces photos et vidéos soient publiées dans l'album de la fête, visible par les invités, après validation par Stéphanie et Henri.</span></label>
+            <button type="button" class="jj-envoyer" id="jj-envoyer" disabled>Envoyer</button>
             <p class="jj-aide" id="jj-aide" aria-live="polite"></p>
             <p class="jj-msg" id="jj-msg" hidden></p>
+            <p class="jj-note">Photos jusqu'à 12 Mo, vidéos jusqu'à 25 Mo (environ une minute filmée au téléphone). Plus long : par mail à perez.henri.contact@gmail.com.</p>
           </div>
-          <p class="jj-titre" id="jj-titre" hidden>Photos du jour J déjà publiées</p>
-          <div class="jj-galerie" id="jj-galerie"></div>
-          <p class="jj-lien" id="jj-copie" hidden><a class="btn btn-primary" href="https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j.html" target="_blank" rel="noopener">📷 Déposer mes photos du jour J</a> (s'ouvre sur le site public)</p>
-          <p class="jj-lien" id="jj-autre"><a href="https://perezhenricontact-a11y.github.io/20ANSSEINE/photos-jour-j.html" target="_blank" rel="noopener">Ouvrir la page de dépôt seule ↗</a></p>
+          <p class="jj-lien" id="jj-copie" hidden>Cette page est la copie dans Claude : l'album et le dépôt fonctionnent sur le vrai site. <a class="btn btn-primary" href="https://perezhenricontact-a11y.github.io/20ANSSEINE/#photos" target="_blank" rel="noopener">Ouvrir l'album sur le site</a></p>
+          <div class="jjv" id="jjv" hidden role="dialog" aria-modal="true" aria-label="Album">
+            <button type="button" class="jjv-b jjv-fermer" aria-label="Fermer">×</button>
+            <button type="button" class="jjv-b jjv-prec" aria-label="Précédente">‹</button>
+            <div class="jjv-media" id="jjv-media"></div>
+            <button type="button" class="jjv-b jjv-suiv" aria-label="Suivante">›</button>
+            <p class="jjv-leg" id="jjv-leg"></p>
+          </div>
         </div>
         <style>
-        /* Dépôt des photos du jour J, intégré à l'onglet Photos (même service que la page photos-jour-j.html) */
-        .jj{display:grid;gap:10px;text-align:left;--jj-a:#13294b;--jj-b:#c69b3b}
-        .jj[data-fete=casa]{--jj-a:#b4532a;--jj-b:#1f6f6b}
-        #jj-form{display:grid;gap:10px}
+        /* Album photo (dépôts validés : photos et vidéos, avant / jour J / après) et dépôt, même service pour les deux fêtes */
+        .jj{display:grid;gap:18px;text-align:left;--jj-a:#13294b;--jj-b:#c69b3b}
+        .jj[data-fete=casa]{--jj-a:#126169;--jj-b:#C08A2D}
+        .jja-tete{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+        .jja-titre{font-size:1.25rem;color:var(--jj-a)}
+        .jja-filtres{display:flex;flex-wrap:wrap;gap:6px}
+        .jja-filtres button{font:inherit;font-size:.86rem;font-weight:800;border:2px solid var(--jj-b);background:#fff;color:var(--jj-a);border-radius:999px;padding:5px 12px;cursor:pointer}
+        .jja-filtres button.on{background:var(--jj-a);border-color:var(--jj-a);color:#fff}
+        .jja-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+        .jja-it{position:relative;padding:0;border:2px solid #e6dccb;border-radius:12px;overflow:hidden;background:var(--jj-a);aspect-ratio:1;cursor:zoom-in}
+        .jja-it img{width:100%;height:100%;object-fit:cover;display:block}
+        .jja-it .jja-ico{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}
+        .jja-it .jja-m{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.9);color:#1f2430;border-radius:999px;padding:1px 8px;font-size:.68rem;font-weight:800}
+        .jja-vide{margin:0;color:#5b6270;font-style:italic}
+        .jjf{display:grid;gap:10px;border-top:2px dashed var(--jj-b);padding-top:16px}
+        .jjf-titre{font-size:1.1rem;color:var(--jj-a)}
         .jj-zone{display:block;border:3px dashed var(--jj-b);border-radius:16px;padding:22px 14px;text-align:center;background:#fff;color:#1f2430;cursor:pointer;transition:.15s}
         .jj-zone.sur,.jj-zone:hover{border-color:var(--jj-a);background:#fffaf0}
         .jj-zone b{display:block;font-size:1.12rem;color:var(--jj-a)}
         .jj-zone span{font-size:.9rem;color:#5b6270}
         .jj-cache{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-        .jj-file,.jj-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-        .jj-it{position:relative;border-radius:10px;overflow:hidden;border:1px solid #ddd5c6;background:#fff}
-        .jj-it img,.jj-galerie img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+        .jj-file{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+        .jj-it{position:relative;border-radius:10px;overflow:hidden;border:1px solid #ddd5c6;background:#1f2430;aspect-ratio:1}
+        .jj-it img,.jj-it video{width:100%;height:100%;object-fit:cover;display:block}
         .jj-it span{position:absolute;left:0;right:0;bottom:0;font-size:.72rem;font-weight:700;padding:2px 6px;background:rgba(0,0,0,.6);color:#fff}
         .jj-it span.ok{background:#2f8a5b}.jj-it span.err{background:#b23a3a}
         .jj-it button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+        .jj-moments{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:.92rem}
+        .jj-moments label{cursor:pointer}
+        .jj-moments input{position:absolute;opacity:0;pointer-events:none}
+        .jj-moments label span{display:inline-block;border:2px solid #ddd5c6;border-radius:999px;padding:6px 12px;background:#fff}
+        .jj-moments input:checked+span{border-color:var(--jj-a);background:var(--jj-a);color:#fff}
+        .jj-moments input:focus-visible+span{outline:3px solid var(--jj-b)}
         .jj-champs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-        @media(max-width:560px){.jj-champs{grid-template-columns:1fr}}
+        @media(max-width:560px){.jj-champs{grid-template-columns:1fr}.jja-grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
         .jj-champs input{font:inherit;padding:10px 12px;border:1px solid #ddd5c6;border-radius:10px;background:#fff;color:#1f2430;min-width:0;width:100%}
         .jj-accord{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;padding:4px}
         .jj-accord input{margin-top:4px;width:18px;height:18px;flex:none}
@@ -1049,43 +1080,98 @@ footer small{opacity:.7}
         .jj-aide.fort{background:#fdebc8;color:#7a4b00;border:2px solid #e0a11b;border-radius:10px;padding:9px 12px;font-weight:700}
         .jj-msg{margin:0;border-radius:10px;padding:9px 12px;font-weight:700}
         .jj-msg.ok{background:#ddf1e5;color:#2f8a5b}.jj-msg.err{background:#f6e0e0;color:#b23a3a}
+        .jj-note{margin:0;font-size:.82rem;color:#5b6270}
         .jj-manque{outline:3px solid #e0a11b;outline-offset:2px;border-radius:8px}
-        .jj-galerie a{border-radius:10px;overflow:hidden;border:1px solid #ddd5c6;display:block}
-        .jj-titre{margin:4px 0 0;font-weight:800;color:var(--jj-a)}
-        .jj-lien{margin:0;font-size:.88rem}
+        .jj-lien{margin:0;font-size:.95rem}
         .jj [hidden]{display:none!important}
         .jj-voile{position:fixed;inset:10px;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;border:5px dashed #fff;border-radius:22px;background:rgba(19,41,75,.9);color:#fff;font:700 1.5rem/1.3 Georgia,serif;pointer-events:none}
         .jj-voile.vu{display:flex}
+        .jjv{position:fixed;inset:0;z-index:9998;background:rgba(8,14,24,.94);display:flex;align-items:center;justify-content:center;padding:56px 56px 70px}
+        .jjv-media{max-width:100%;max-height:100%;display:grid;place-items:center;width:100%;height:100%}
+        .jjv-media img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+        .jjv-media iframe{width:min(100%,960px);aspect-ratio:16/9;max-height:100%;border:0;border-radius:10px;background:#000}
+        .jjv-b{position:absolute;border:0;border-radius:50%;width:46px;height:46px;background:rgba(255,255,255,.15);color:#fff;font-size:1.6rem;cursor:pointer}
+        .jjv-fermer{top:10px;right:10px}.jjv-prec{left:8px;top:50%;transform:translateY(-50%)}.jjv-suiv{right:8px;top:50%;transform:translateY(-50%)}
+        .jjv-leg{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;color:#f1e9d8;font-weight:700;padding:0 16px}
+        .jjv-leg a{color:#f1e9d8}
         </style>
         <script>
-        /* Dépôt des photos du jour J depuis le site lui-même : on lâche les photos sur la zone, ou n'importe où sur le site (hors formulaire) ;
-           le site ouvre alors l'onglet Photos. Publication après validation. Dans la copie Claude (qui ne peut pas joindre Google), seul le lien reste. */
+        /* Album photo : les photos et vidéos validées (service « photos du jour J » du script des 20 ans), classées avant / jour J / après.
+           Dépôt depuis le site : sur la zone, n'importe où sur le site (hors formulaire) ou par collage. Publication après validation par les hôtes. */
         (function () {
           var R = document.getElementById('jjd'); if (!R) return;
-          var API = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec', FETE = R.getAttribute('data-fete'), TU = FETE === 'casa';
-          var q = function (s) { return R.querySelector(s); }, file = [], esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-          if (!/(^|\.)github\.io$/.test(location.hostname) && location.hostname !== 'localhost') { q('#jj-form').hidden = true; q('#jj-autre').hidden = true; q('#jj-copie').hidden = false; return; }
-          var voile = document.createElement('div'); voile.className = 'jj-voile'; voile.textContent = (TU ? 'Lâche tes photos ici' : 'Lâchez vos photos ici') + ' : elles vont dans « Photos du jour J »'; document.body.appendChild(voile);
+          var API = 'https://script.google.com/macros/s/AKfycbxjaGQ052N2GCbuNTWya7bgRKs0fUXOK5NubatUm2C6dcphM-uMsP1EWfXLh_LKhL7K/exec', FETE = R.getAttribute('data-fete'), TU = FETE === 'casa', JOUR = R.getAttribute('data-date');
+          var q = function (s) { return R.querySelector(s); }, file = [], ALB = [], FILTRE = 'tous', VU = -1, VUE = [];
+          var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+          var MOM = { avant: 'Avant la fête', jour: 'Le jour J', apres: 'Après la fête' };
+          var momentDe = function (iso) { var d = String(iso || '').slice(0, 10); return !d ? 'avant' : d < JOUR ? 'avant' : d === JOUR ? 'jour' : 'apres'; };
+          var auj = new Date().toISOString().slice(0, 10), defaut = auj < JOUR ? 'avant' : auj === JOUR ? 'jour' : 'apres';
+          var radio = R.querySelector('input[name=jj-moment][value=' + defaut + ']'); if (radio) radio.checked = true;
+          var surSite = /(^|\.)github\.io$/.test(location.hostname) || location.hostname === 'localhost';
+          /* ---------- l'album ---------- */
+          function filtres() {
+            var n = { tous: ALB.length, avant: 0, jour: 0, apres: 0 }; ALB.forEach(function (p) { n[p.m]++; });
+            q('#jja-filtres').innerHTML = ['tous', 'avant', 'jour', 'apres'].filter(function (k) { return k === 'tous' || n[k]; }).map(function (k) { return '<button type="button" data-f="' + k + '" class="' + (k === FILTRE ? 'on' : '') + '">' + (k === 'tous' ? 'Tout' : MOM[k]) + ' · ' + n[k] + '</button>'; }).join('');
+            Array.prototype.forEach.call(q('#jja-filtres').querySelectorAll('button'), function (b) { b.onclick = function () { FILTRE = b.getAttribute('data-f'); album(); }; });
+          }
+          function album() {
+            if (FILTRE !== 'tous' && !ALB.some(function (p) { return p.m === FILTRE; })) FILTRE = 'tous';
+            filtres(); VUE = ALB.filter(function (p) { return FILTRE === 'tous' || p.m === FILTRE; });
+            q('#jja-vide').hidden = ALB.length > 0;
+            q('#jja-grille').innerHTML = VUE.map(function (p, i) { return '<button type="button" class="jja-it" data-i="' + i + '" title="' + esc([p.legende, p.nom].filter(Boolean).join(' · ')) + '"><img src="' + esc(p.mini) + '" alt="' + esc(p.legende || (p.type === 'video' ? 'Vidéo' : 'Photo')) + '" loading="lazy" onerror="this.remove()">' + (p.type === 'video' ? '<span class="jja-ico">▶</span>' : '') + (FILTRE === 'tous' ? '<span class="jja-m">' + MOM[p.m] + '</span>' : '') + '</button>'; }).join('');
+            Array.prototype.forEach.call(q('#jja-grille').querySelectorAll('.jja-it'), function (b) { b.onclick = function () { voir(+b.getAttribute('data-i')); }; });
+          }
+          function voir(i) {
+            if (!VUE.length) return; VU = (i + VUE.length) % VUE.length; var p = VUE[VU];
+            q('#jjv-media').innerHTML = p.type === 'video' ? '<iframe src="' + esc(p.lecture) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>' : '<img src="' + esc(p.grande) + '" alt="' + esc(p.legende || 'Photo') + '">';
+            q('#jjv-leg').innerHTML = esc([p.legende, p.nom, MOM[p.m]].filter(Boolean).join(' · ')) + ' · <a href="' + esc(p.type === 'video' ? p.lecture.replace('/preview', '/view') : p.grande) + '" target="_blank" rel="noopener">ouvrir en grand ↗</a> · ' + (VU + 1) + '/' + VUE.length;
+            q('#jjv').hidden = false;
+          }
+          function fermer() { q('#jjv').hidden = true; q('#jjv-media').innerHTML = ''; VU = -1; }
+          q('.jjv-fermer').onclick = fermer; q('.jjv-prec').onclick = function () { voir(VU - 1); }; q('.jjv-suiv').onclick = function () { voir(VU + 1); };
+          q('#jjv').addEventListener('click', function (e) { if (e.target === q('#jjv')) fermer(); });
+          document.addEventListener('keydown', function (e) { if (q('#jjv').hidden) return; if (e.key === 'Escape') fermer(); if (e.key === 'ArrowLeft') voir(VU - 1); if (e.key === 'ArrowRight') voir(VU + 1); });
+          var SIG = '';
+          async function charger() {
+            if (!R.offsetParent || document.hidden || !q('#jjv').hidden) return;
+            try {
+              var d = await fetch(API + '?jourj=liste&fete=' + FETE + '&t=' + Date.now()).then(function (r) { return r.json(); }), P = (d && d.photos) || [];
+              var s = JSON.stringify(P); if (s === SIG) return; SIG = s;
+              ALB = P.map(function (p) { p.m = MOM[p.moment] ? p.moment : momentDe(p.date); return p; });
+              album();
+            } catch (e) { if (!surSite) { q('#jja-vide').hidden = false; } }
+          }
+          album(); setTimeout(charger, 600); window.addEventListener('hashchange', function () { setTimeout(charger, 500); }); setInterval(charger, 60000);
+          if (!surSite) { q('#jj-form').hidden = true; q('#jj-copie').hidden = false; return; }
+          /* ---------- le dépôt ---------- */
+          var voile = document.createElement('div'); voile.className = 'jj-voile'; voile.textContent = (TU ? 'Lâche tes photos et vidéos ici' : 'Lâchez vos photos et vidéos ici') + ' : elles vont dans l\'album'; document.body.appendChild(voile);
           function msg(t, k) { var m = q('#jj-msg'); m.hidden = !t; m.textContent = t || ''; m.className = 'jj-msg ' + (k || ''); }
           function etat() {
             var n = file.filter(function (f) { return f.st === 'pret' || f.st === 'erreur'; }).length, manque = [];
-            if (!n) manque.push('choisir au moins une photo'); if (!q('#jj-nom').value.trim()) manque.push(TU ? 'indiquer ton nom' : 'indiquer votre nom'); if (!q('#jj-accord').checked) manque.push('cocher la case d\'accord');
-            var b = q('#jj-envoyer'), a = q('#jj-aide'); b.disabled = manque.length > 0; b.textContent = n > 1 ? 'Envoyer mes ' + n + ' photos' : 'Envoyer ma photo';
+            if (!n) manque.push('choisir au moins une photo ou une vidéo'); if (!q('#jj-nom').value.trim()) manque.push(TU ? 'indiquer ton nom' : 'indiquer votre nom'); if (!q('#jj-accord').checked) manque.push('cocher la case d\'accord');
+            var b = q('#jj-envoyer'), a = q('#jj-aide'); b.disabled = manque.length > 0; b.textContent = n > 1 ? 'Envoyer les ' + n + ' fichiers' : 'Envoyer';
             a.className = n && manque.length ? 'jj-aide fort' : 'jj-aide';
-            a.textContent = n && manque.length ? '⚠ ' + (n > 1 ? n + ' photos prêtes, pas encore envoyées' : 'Photo prête, pas encore envoyée') + '. Il reste à ' + manque.join(' et à ') + ', puis à appuyer sur « ' + b.textContent + ' ».' : n ? (TU ? 'Tout est prêt : appuie sur « ' : 'Tout est prêt : appuyez sur « ') + b.textContent + ' ».' : '';
+            a.textContent = n && manque.length ? '⚠ ' + (n > 1 ? n + ' fichiers prêts, pas encore envoyés' : 'Fichier prêt, pas encore envoyé') + '. Il reste à ' + manque.join(' et à ') + ', puis à appuyer sur « ' + b.textContent + ' ».' : n ? (TU ? 'Tout est prêt : appuie sur « ' : 'Tout est prêt : appuyez sur « ') + b.textContent + ' ».' : '';
             q('#jj-nom').classList.toggle('jj-manque', n > 0 && !q('#jj-nom').value.trim()); q('.jj-accord').classList.toggle('jj-manque', n > 0 && !q('#jj-accord').checked);
           }
           function reduire(f) { return new Promise(function (res, rej) { var url = URL.createObjectURL(f), im = new Image(); im.onload = function () { try { var k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86)); } catch (e) { URL.revokeObjectURL(url); rej(e); } }; im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('illisible')); }; im.src = url; }); }
+          var TYPES_VIDEO = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
+          function lireVideo(f) { return new Promise(function (res, rej) { var ext = String(f.name || '').split('.').pop().toLowerCase(), t = ({ 'video/mp4': 1, 'video/quicktime': 1, 'video/webm': 1 })[f.type] ? f.type : TYPES_VIDEO[ext]; if (!t) return rej(new Error('format')); var r = new FileReader(); r.onload = function () { res(String(r.result).replace(/^data:[^;]*;/, 'data:' + t + ';')); }; r.onerror = rej; r.readAsDataURL(f); }); }
           function dessiner() {
-            q('#jj-file').innerHTML = file.map(function (f, i) { return '<div class="jj-it"><img src="' + f.data + '" alt=""><span class="' + (f.st === 'envoye' ? 'ok' : f.st === 'erreur' ? 'err' : '') + '">' + ({ pret: 'Prête', envoi: 'Envoi…', envoye: 'Reçue ✓', erreur: 'Échec' })[f.st] + '</span>' + (f.st === 'pret' || f.st === 'erreur' ? '<button type="button" data-i="' + i + '" aria-label="Retirer">✕</button>' : '') + '</div>'; }).join('');
+            q('#jj-file').innerHTML = file.map(function (f, i) { return '<div class="jj-it">' + (f.video ? '<video src="' + f.apercu + '" muted playsinline preload="metadata"></video>' : '<img src="' + f.data + '" alt="">') + '<span class="' + (f.st === 'envoye' ? 'ok' : f.st === 'erreur' ? 'err' : '') + '">' + (f.video ? '🎬 ' : '') + ({ pret: 'Prête', envoi: 'Envoi…', envoye: 'Reçue ✓', erreur: 'Échec' })[f.st] + '</span>' + (f.st === 'pret' || f.st === 'erreur' ? '<button type="button" data-i="' + i + '" aria-label="Retirer">✕</button>' : '') + '</div>'; }).join('');
             Array.prototype.forEach.call(q('#jj-file').querySelectorAll('button'), function (b) { b.onclick = function () { file.splice(+b.getAttribute('data-i'), 1); dessiner(); etat(); }; });
           }
           function montrer() { if (location.hash !== '#photos') location.hash = '#photos'; setTimeout(function () { try { q('#jj-file').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } }, 450); }
           async function ajouter(liste) {
             msg(''); var avant = file.length;
-            for (var i = 0; i < liste.length; i++) { var f = liste[i];
-              if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name || '')) { msg('« ' + f.name + ' » n\'est pas une photo.', 'err'); continue; }
-              if (file.length >= 30) { msg('30 photos au plus par envoi.', 'err'); break; }
+            for (var i = 0; i < liste.length; i++) { var f = liste[i], video = /^video\//.test(f.type) || /\.(mp4|m4v|mov|webm)$/i.test(f.name || '');
+              if (file.length >= 30) { msg('30 fichiers au plus par envoi.', 'err'); break; }
+              if (video) {
+                if (f.size > 25 * 1024 * 1024) { msg('La vidéo « ' + f.name + ' » dépasse 25 Mo : ' + (TU ? 'envoie-la' : 'envoyez-la') + ' par mail à perez.henri.contact@gmail.com.', 'err'); continue; }
+                try { file.push({ data: await lireVideo(f), apercu: URL.createObjectURL(f), video: true, st: 'pret' }); dessiner(); } catch (e) { msg('La vidéo « ' + f.name + ' » n\'est pas dans un format accepté (MP4, MOV ou WebM).', 'err'); }
+                continue;
+              }
+              if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name || '')) { msg('« ' + f.name + ' » n\'est ni une photo ni une vidéo.', 'err'); continue; }
               try { file.push({ data: await reduire(f), st: 'pret' }); dessiner(); } catch (e) { msg('La photo « ' + f.name + ' » n\'a pas pu être lue par ce navigateur (format HEIC ?). Un JPEG ou une capture d\'écran passera.', 'err'); }
             }
             etat(); if (file.length > avant) montrer();
@@ -1115,25 +1201,22 @@ footer small{opacity:.7}
           ['input', 'change'].forEach(function (t) { q('#jj-nom').addEventListener(t, etat); q('#jj-accord').addEventListener(t, etat); });
           q('#jj-envoyer').onclick = async function () {
             var b = q('#jj-envoyer'); b.disabled = true; msg(TU ? 'Envoi en cours… garde la page ouverte.' : 'Envoi en cours… gardez la page ouverte.');
-            var ok = 0, ko = 0, L = file.filter(function (x) { return x.st === 'pret' || x.st === 'erreur'; });
+            var ok = 0, ko = 0, L = file.filter(function (x) { return x.st === 'pret' || x.st === 'erreur'; }), mo = (R.querySelector('input[name=jj-moment]:checked') || {}).value || defaut;
             for (var i = 0; i < L.length; i++) { var f = L[i]; f.st = 'envoi'; dessiner();
-              try { var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'jourjDepot', fete: FETE, nom: q('#jj-nom').value.trim(), legende: q('#jj-legende').value.trim(), image: f.data }) }).then(function (x) { return x.json(); });
+              try { var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'jourjDepot', fete: FETE, moment: mo, nom: q('#jj-nom').value.trim(), legende: q('#jj-legende').value.trim(), image: f.data }) }).then(function (x) { return x.json(); });
                 if (r && r.ok) { f.st = 'envoye'; ok++; } else { f.st = 'erreur'; ko++; msg((r && r.erreur) || 'Envoi refusé.', 'err'); } } catch (e) { f.st = 'erreur'; ko++; }
               dessiner(); }
-            if (ok) { try { localStorage.setItem('jj-nom', q('#jj-nom').value.trim()); } catch (e) { } msg('Merci ! ' + ok + ' photo' + (ok > 1 ? 's reçues' : ' reçue') + '. Elle' + (ok > 1 ? 's apparaîtront' : ' apparaîtra') + ' dans la galerie après validation.' + (ko ? ' ' + ko + ' envoi(s) en échec : à renvoyer.' : ''), ko ? 'err' : 'ok'); }
+            if (ok) { try { localStorage.setItem('jj-nom', q('#jj-nom').value.trim()); } catch (e) { } msg('Merci ! ' + ok + ' fichier' + (ok > 1 ? 's reçus' : ' reçu') + '. ' + (ok > 1 ? 'Ils apparaîtront' : 'Il apparaîtra') + ' dans l\'album après validation.' + (ko ? ' ' + ko + ' envoi(s) en échec : à renvoyer.' : ''), ko ? 'err' : 'ok'); }
             else if (ko) msg('L\'envoi n\'a pas abouti : connexion à vérifier, puis nouvel essai.', 'err');
             etat();
           };
-          async function galerie() {
-            if (!R.offsetParent || document.hidden) return;
-            try { var d = await fetch(API + '?jourj=liste&fete=' + FETE + '&t=' + Date.now()).then(function (r) { return r.json(); }), P = (d && d.photos) || [];
-              q('#jj-titre').hidden = !P.length;
-              q('#jj-galerie').innerHTML = P.map(function (p) { return '<a href="' + esc(p.grande) + '" target="_blank" rel="noopener" title="' + esc([p.legende, p.nom].filter(Boolean).join(' · ')) + '"><img src="' + esc(p.mini) + '" alt="' + esc(p.legende || 'Photo du jour J') + '" loading="lazy"></a>'; }).join(''); } catch (e) { }
-          }
-          etat(); setTimeout(galerie, 800); window.addEventListener('hashchange', function () { setTimeout(galerie, 600); }); setInterval(galerie, 60000);
+          etat();
         })();
         </script>
-        <p class="lead" style="font-size:.92rem;margin:6px 0 0">Pour les vidéos, envoyez-les par mail à <span style="user-select:all">perez.henri.contact@gmail.com</span>, objet « SEINE-20 PHOTO JOUR J » et le nom de l'album (mairie, trajet, bateau ou commémoration). Nous les trions, puis elles apparaissent ici, téléchargeables par tous les invités. Pas encore répondu ? <a href="#reponse">Je réponds</a> · l'invitation est sur <a href="#invitation">l'onglet Invitation</a>.</p>
+      </div>
+      <div id="albums-jj">
+        <div class="album-tools"><span class="badge" id="albums-etat">Les albums se rempliront après la croisière</span><button class="btn btn-ghost" type="button" id="dl-all" hidden>Tout télécharger (.zip)</button></div>
+        <div id="albums"></div>
       </div>
       <div class="section-head" style="margin-top:8px">
         <div class="eyebrow">Avant le jour J</div>
@@ -2067,6 +2150,7 @@ $('#programme-badge').innerHTML = CONFIG.programmeConfirme ? '' : '<span class="
     box.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); telecharger(PHOTOS[+b.dataset.dl]); }));
     box.querySelectorAll('[data-zip]').forEach(b => b.addEventListener('click', e => zip(PHOTOS.filter(p => albumDe(p) === b.dataset.zip), '20-ans-seine-' + b.dataset.zip + '.zip', e.currentTarget)));
     dlAll.hidden = !PHOTOS.length;
+    const zj = document.getElementById('albums-jj'); if (zj) zj.hidden = !PHOTOS.length;   // albums triés du jour J : masqués tant qu'ils sont vides
     etat.textContent = PHOTOS.length ? PHOTOS.length + ' fichier' + (PHOTOS.length > 1 ? 's' : '') + ' en ligne' : 'Les albums se rempliront après la croisière';
   }
   dlAll.addEventListener('click', e => zip(PHOTOS, '20-ans-seine-photos.zip', e.currentTarget));

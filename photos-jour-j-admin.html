@@ -61,13 +61,13 @@ h2{margin:6px 0 0;font-family:Georgia,serif;font-size:1.2rem}
 </head>
 <body>
 <header>
-  <h1>Photos du jour J — gestion</h1>
-  <p>Page privée d'Henri : ajouter vos photos, valider celles des invités, retirer, supprimer. Tout se met à jour seul toutes les 30 secondes.</p>
+  <h1>Album photo — gestion</h1>
+  <p>Page privée d'Henri : ajouter vos photos et vidéos, valider celles des invités, choisir leur moment (avant / jour J / après), retirer, supprimer. Tout se met à jour seul toutes les 30 secondes.</p>
   <nav aria-label="Pages de gestion des photos">
-    <a href="photos-jour-j-admin.html" aria-current="page">📷 Photos du jour J</a>
+    <a href="photos-jour-j-admin.html" aria-current="page">📸 Album photo</a>
     <a id="l-portraits" href="photos-invites.html">👤 Portraits des invités</a>
-    <a id="l-depot" target="_blank" rel="noopener" href="photos-jour-j.html">Page de dépôt des invités ↗</a>
-    <a id="l-site" target="_blank" rel="noopener" href="./#photos">Galerie sur le site ↗</a>
+    <a id="l-depot" target="_blank" rel="noopener" href="photos-jour-j.html">Dépôt des invités (album du site) ↗</a>
+    <a id="l-site" target="_blank" rel="noopener" href="./#photos">Album sur le site ↗</a>
   </nav>
 </header>
 <main>
@@ -75,23 +75,24 @@ h2{margin:6px 0 0;font-family:Georgia,serif;font-size:1.2rem}
   <p class="msg" id="msg" aria-live="polite">Chargement…</p>
   <div id="cle-box" hidden style="display:flex;gap:8px;flex-wrap:wrap"><input id="cle-in" type="password" placeholder="Clé privée" aria-label="Clé privée" style="flex:1 1 220px;padding:9px 12px;border:1px solid #d4dbe2;border-radius:8px;font:inherit"><button id="cle-ok" style="border:0;border-radius:8px;padding:9px 14px;background:#16222e;color:#fff;font:inherit;font-weight:700;cursor:pointer">Ouvrir</button></div>
   <section class="ajout" id="ajout" hidden>
-    <label class="zone" id="zone" for="choix"><b>➕ Ajouter des photos</b><span>Glissez-les n'importe où sur cette page, cliquez ici pour les choisir, ou collez-les (Ctrl+V). Plusieurs à la fois : elles partent tout de suite, sans autre clic.</span></label>
-    <input type="file" id="choix" accept="image/*" multiple class="cache">
+    <label class="zone" id="zone" for="choix"><b>➕ Ajouter des photos et vidéos</b><span>Vidéos : 25 Mo au plus. Glissez-les n'importe où sur cette page, cliquez ici pour les choisir, ou collez-les (Ctrl+V). Plusieurs à la fois : elles partent tout de suite, sans autre clic.</span></label>
+    <input type="file" id="choix" accept="image/*,video/*" multiple class="cache">
     <div class="opts">
       <label><input type="checkbox" id="direct" checked> Publier tout de suite dans la galerie</label>
       <label>Signature <input type="text" id="auteur" maxlength="60" value="Henri"></label>
       <label>Légende <input type="text" id="legende" maxlength="140" placeholder="facultatif"></label>
+      <label>Moment <select id="moment"><option value="avant">Avant la fête</option><option value="jour">Le jour J</option><option value="apres">Après la fête</option></select></label>
     </div>
     <p class="msg" id="depot-msg" hidden></p>
     <div class="envois" id="envois"></div>
   </section>
   <h2>En attente de validation <button id="tout-pub" class="pub" hidden style="border:0;border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer;font-size:.85rem;margin-left:8px">✓ Tout publier</button></h2>
   <div class="grille" id="attente"></div>
-  <h2>Publiées (visibles sur le site)</h2>
+  <h2>Publiées (visibles dans l'album du site)</h2>
   <div class="grille" id="publiees"></div>
   <h2>Refusées</h2>
   <div class="grille" id="refusees"></div>
-  <p class="vide">« Supprimer » envoie la photo dans la corbeille de votre Google Drive (récupérable 30 jours) et la retire partout. « Retirer du site » la remet simplement en attente.</p>
+  <p class="vide">« Supprimer » envoie la photo ou la vidéo dans la corbeille de votre Google Drive (récupérable 30 jours) et la retire partout. « Retirer du site » la remet simplement en attente.</p>
 </main>
 <div class="voile" id="voile">Lâchez vos photos :<br>elles partent dans « <span id="voile-fete"></span> »</div>
 <script>
@@ -115,12 +116,15 @@ function dire(t, k) { const m = $('#depot-msg'); m.hidden = !t; m.textContent = 
 function habiller() {
   document.body.className = fete; noter('jj-fete', fete);
   document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === fete));
-  $('#l-portraits').href = 'photos-invites.html#fete=' + fete; $('#l-depot').href = SITES[fete].site + 'photos-jour-j.html'; $('#l-site').href = SITES[fete].site + '#photos';
+  $('#l-portraits').href = 'photos-invites.html#fete=' + fete; $('#l-depot').href = SITES[fete].site + '#photos'; $('#l-site').href = SITES[fete].site + '#photos';
   $('#voile-fete').textContent = SITES[fete].nom;
 }
+const MOM = { avant: 'Avant la fête', jour: 'Le jour J', apres: 'Après la fête' }, JOURS = { seine: '2027-03-20', casa: '2027-05-15' };
+const momentDe = p => MOM[p.moment] ? p.moment : (d => !d || d < JOURS[fete] ? 'avant' : d === JOURS[fete] ? 'jour' : 'apres')(String(p.date || '').slice(0, 10));
 function carte(p) {
-  const img = p.apercu || p.mini;
-  return '<div class="ph ' + p.statut + '"><img src="' + esc(img) + '" alt="" loading="lazy"><div class="t"><b>' + esc(p.nom || 'Sans nom') + '</b>' + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '<span style="color:#5b6878">' + dt(p.date) + '</span></div><div class="a">' +
+  const img = p.apercu || p.mini, m = momentDe(p), video = p.type === 'video';
+  return '<div class="ph ' + p.statut + '"><div style="position:relative;background:#16222e"><img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' + (video ? '<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;color:#fff;text-shadow:0 2px 8px #000;pointer-events:none">▶</span>' : '') + '</div><div class="t"><b>' + (video ? '🎬 ' : '') + esc(p.nom || 'Sans nom') + '</b>' + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '<span style="color:#5b6878">' + dt(p.date) + '</span>' +
+    '<select data-m="' + p.id + '" aria-label="Moment" style="font:inherit;font-size:.8rem;margin-top:4px;padding:3px 6px;border:1px solid #d4dbe2;border-radius:6px">' + Object.keys(MOM).map(k => '<option value="' + k + '"' + (k === m ? ' selected' : '') + '>' + MOM[k] + '</option>').join('') + '</select></div><div class="a">' +
     (p.statut === 'attente' ? '<button class="pub" data-a="publier" data-id="' + p.id + '">✓ Publier</button><button class="ref" data-a="refuser" data-id="' + p.id + '">✕ Refuser</button>'
       : p.statut === 'publiee' ? '<button class="ret" data-a="retirer" data-id="' + p.id + '">Retirer du site</button>'
       : '<button class="pub" data-a="publier" data-id="' + p.id + '">✓ Publier</button>') +
@@ -144,12 +148,17 @@ async function charger(discret, forcer) {
     $('#msg').textContent = SITES[f].nom + ' : ' + A.length + ' en attente · ' + P.length + ' publiée' + (P.length > 1 ? 's' : '') + ' · ' + X.length + ' refusée' + (X.length > 1 ? 's' : '') + ' · mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     document.title = (A.length ? '(' + A.length + ') ' : '') + 'Gestion des photos du jour J';
     $('#tout-pub').hidden = A.length < 2; $('#tout-pub').dataset.ids = A.map(p => p.id).join(',');
-    const sig = f + JSON.stringify(d.photos.map(p => [p.id, p.statut, p.nom, p.legende, !!p.apercu]));
+    const sig = f + JSON.stringify(d.photos.map(p => [p.id, p.statut, p.nom, p.legende, !!p.apercu, p.moment]));
     if (sig === SIG && !forcer) return;   // rien de neuf : on ne redessine pas (pas de clignotement)
     SIG = sig;
     $('#refusees').innerHTML = X.map(carte).join('') || '<p class="vide">Aucune photo refusée.</p>';
     $('#attente').innerHTML = A.map(carte).join('') || '<p class="vide">Aucune photo en attente.</p>';
     $('#publiees').innerHTML = P.map(carte).join('') || '<p class="vide">Aucune photo publiée.</p>';
+    document.querySelectorAll('[data-m]').forEach(s => s.onchange = async () => {   // changer le moment (avant / jour J / après)
+      s.disabled = true;
+      try { const r = await fetch(API + '?jourj=moment&id=' + encodeURIComponent(s.dataset.m) + '&m=' + s.value + '&cle=' + encodeURIComponent(CLE) + '&t=' + Date.now()).then(x => x.json()); if (!r.ok) { $('#msg').className = 'msg err'; $('#msg').textContent = 'Échec : ' + r.erreur; } } catch (e) { }
+      charger(true, true);
+    });
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
       if (b.dataset.a === 'supprimer' && !b.dataset.sur) { b.dataset.sur = 1; b.textContent = 'Confirmer la suppression ?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sur; b.textContent = '🗑 Supprimer'; } }, 5000); return; }
       b.disabled = true; b.textContent = '…';
@@ -171,15 +180,24 @@ function reduire(f) {
   });
 }
 function dessinerEnvois() {
-  $('#envois').innerHTML = ENVOIS.map((e, i) => '<div class="env ' + (e.st === 'publiee' || e.st === 'recue' ? 'ok' : ['illisible', 'refus', 'echec'].includes(e.st) ? 'ko' : '') + '">' + (e.vue ? '<img src="' + e.vue + '" alt="">' : '<img alt="">') + '<div><b>' + esc(e.nom) + '</b><span class="s">' + LIB[e.st] + (e.err ? ' : ' + esc(e.err) : '') + '</span>' + (e.st === 'echec' ? '<br><button type="button" data-re="' + i + '">Réessayer</button>' : '') + '</div></div>').join('');
+  $('#envois').innerHTML = ENVOIS.map((e, i) => '<div class="env ' + (e.st === 'publiee' || e.st === 'recue' ? 'ok' : ['illisible', 'refus', 'echec'].includes(e.st) ? 'ko' : '') + '">' + (e.vue ? (e.video ? '<video src="' + e.vue + '" muted preload="metadata" style="width:56px;height:56px;object-fit:cover;border-radius:6px"></video>' : '<img src="' + e.vue + '" alt="">') : '<img alt="">') + '<div><b>' + esc(e.nom) + '</b><span class="s">' + LIB[e.st] + (e.err ? ' : ' + esc(e.err) : '') + '</span>' + (e.st === 'echec' ? '<br><button type="button" data-re="' + i + '">Réessayer</button>' : '') + '</div></div>').join('');
   $('#envois').querySelectorAll('[data-re]').forEach(b => b.onclick = () => { ENVOIS[+b.dataset.re].st = 'file'; dessinerEnvois(); traiter(); });
 }
+const TYPES_VIDEO = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
+const estVideo = f => /^video\//.test(f.type) || /\.(mp4|m4v|mov|webm)$/i.test(f.name || '');
+function lireVideo(f) {
+  return new Promise((res, rej) => {
+    const t = ['video/mp4', 'video/quicktime', 'video/webm'].includes(f.type) ? f.type : TYPES_VIDEO[String(f.name || '').split('.').pop().toLowerCase()];
+    if (!t) return rej(new Error('format')); if (f.size > 25 * 1024 * 1024) return rej(new Error('lourde'));
+    const r = new FileReader(); r.onload = () => res(String(r.result).replace(/^data:[^;]*;/, 'data:' + t + ';')); r.onerror = rej; r.readAsDataURL(f);
+  });
+}
 function ajouter(liste) {
-  const imgs = liste.filter(f => f && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')));
-  if (!imgs.length) { dire('Ce que vous avez déposé n\'est pas une photo (JPEG, PNG…).', 'err'); return; }
+  const imgs = liste.filter(f => f && (estVideo(f) || /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')));
+  if (!imgs.length) { dire('Ce que vous avez déposé n\'est ni une photo ni une vidéo.', 'err'); return; }
   if (!CLE) { dire('Ouvrez d\'abord la page avec votre accès privé.', 'err'); return; }
   dire('');
-  for (const f of imgs) { let vue = ''; try { vue = URL.createObjectURL(f); } catch (e) { } ENVOIS.unshift({ f, nom: f.name || 'photo', vue, st: 'file', fete, direct: $('#direct').checked, auteur: $('#auteur').value.trim() || 'Henri', legende: $('#legende').value.trim() }); }
+  for (const f of imgs) { let vue = ''; try { vue = URL.createObjectURL(f); } catch (e) { } ENVOIS.unshift({ f, nom: f.name || 'photo', vue, st: 'file', fete, video: estVideo(f), moment: $('#moment').value, direct: $('#direct').checked, auteur: $('#auteur').value.trim() || 'Henri', legende: $('#legende').value.trim() }); }
   dessinerEnvois(); traiter();
 }
 async function traiter() {
@@ -187,10 +205,10 @@ async function traiter() {
   for (;;) {
     const e = [...ENVOIS].reverse().find(x => x.st === 'file'); if (!e) break;
     e.st = 'prepa'; e.err = ''; dessinerEnvois();
-    let image; try { image = await reduire(e.f); } catch (er) { e.st = 'illisible'; e.err = 'essayez un JPEG ou un PNG'; dessinerEnvois(); continue; }
+    let image; try { image = e.video ? await lireVideo(e.f) : await reduire(e.f); } catch (er) { e.st = 'illisible'; e.err = e.video ? (er.message === 'lourde' ? 'plus de 25 Mo' : 'format vidéo non accepté (MP4, MOV, WebM)') : 'essayez un JPEG ou un PNG'; dessinerEnvois(); continue; }
     e.st = 'envoi'; dessinerEnvois();
     try {
-      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'jourjDepot', fete: e.fete, nom: e.auteur, legende: e.legende, image, cle: CLE, publier: e.direct }) }).then(x => x.json());
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'jourjDepot', fete: e.fete, moment: e.moment, nom: e.auteur, legende: e.legende, image, cle: CLE, publier: e.direct }) }).then(x => x.json());
       if (r && r.ok) e.st = r.statut === 'publiee' ? 'publiee' : 'recue';
       else { e.st = 'refus'; e.err = r && r.erreur === 'cle' ? 'clé refusée' : (r && r.erreur) || ''; }
     } catch (er) { e.st = 'echec'; }
@@ -198,7 +216,7 @@ async function traiter() {
   }
   enCours = false;
   const ok = ENVOIS.filter(x => x.st === 'publiee' || x.st === 'recue').length, ko = ENVOIS.filter(x => ['illisible', 'refus', 'echec'].includes(x.st)).length;
-  dire(ok + ' photo' + (ok > 1 ? 's envoyées' : ' envoyée') + (ko ? ' · ' + ko + ' en échec' : '') + '.', ko ? 'err' : 'ok');
+  dire(ok + ' fichier' + (ok > 1 ? 's envoyés' : ' envoyé') + (ko ? ' · ' + ko + ' en échec' : '') + '.', ko ? 'err' : 'ok');
   charger(true);
 }
 /* Ce qui est déposé : des fichiers (cas normal) ou, depuis une page web, une simple adresse d'image que l'on tente de reprendre. */
@@ -219,6 +237,7 @@ window.addEventListener('dragleave', e => { survol = Math.max(0, survol - 1); if
 window.addEventListener('drop', e => { e.preventDefault(); survol = 0; voile(false); if (e.dataTransfer) recevoir(e.dataTransfer); });
 document.addEventListener('paste', e => { const l = [...((e.clipboardData && e.clipboardData.files) || [])]; if (l.length) { e.preventDefault(); ajouter(l); } });
 $('#choix').onchange = () => { ajouter([...$('#choix').files]); $('#choix').value = ''; };
+{ const a = new Date().toISOString().slice(0, 10); $('#moment').value = a < JOURS[fete] ? 'avant' : a === JOURS[fete] ? 'jour' : 'apres'; }
 $('#auteur').value = memo('jj-auteur') || 'Henri'; $('#auteur').onchange = () => noter('jj-auteur', $('#auteur').value.trim());
 
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fete = b.dataset.f; SIG = ''; ['#attente', '#publiees', '#refusees'].forEach(s => $(s).innerHTML = ''); charger(); });
