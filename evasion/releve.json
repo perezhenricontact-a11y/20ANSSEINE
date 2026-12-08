@@ -19,9 +19,15 @@
   "Mathilde|B": "img/direct/mathilde-b.jpg",
   "Céline|H": "img/direct/celine-h.jpg",
   "Cyril|F": "img/direct/cyril-f.jpg",
-  "Quentin|R": "img/direct/quentin-r.jpg"
+  "Quentin|R": "img/direct/quentin-r.jpg",
+  "Abdel|A": "img/direct/abdel-a.jpg"
  },
  "recents": [
+  {
+   "qui": "Abdel|A",
+   "url": "img/direct/abdel-a.jpg",
+   "date": "2026-12-08T07:00:30.537Z"
+  },
   {
    "qui": "Quentin|R",
    "url": "img/direct/quentin-r.jpg",
@@ -36,11 +42,6 @@
    "qui": "Céline|H",
    "url": "img/direct/celine-h.jpg",
    "date": "2026-12-03T15:22:11.369Z"
-  },
-  {
-   "qui": "Mathilde|B",
-   "url": "img/direct/mathilde-b.jpg",
-   "date": "2026-12-03T14:35:22.496Z"
   }
  ],
  "fleches": [
@@ -118,5 +119,5 @@
   }
  ],
  "plus": [],
- "maj": "2026-12-04T13:35:57.000Z"
+ "maj": "2026-12-08T10:46:50.000Z"
 }
