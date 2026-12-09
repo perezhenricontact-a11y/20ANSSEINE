@@ -20,9 +20,21 @@
   "Céline|H": "img/direct/celine-h.jpg",
   "Cyril|F": "img/direct/cyril-f.jpg",
   "Quentin|R": "img/direct/quentin-r.jpg",
-  "Abdel|A": "img/direct/abdel-a.jpg"
+  "Abdel|A": "img/direct/abdel-a.jpg",
+  "Muriel|B": "img/direct/muriel-b.jpg",
+  "Jean-Philippe|C": "img/direct/jean-philippe-c.jpg"
  },
  "recents": [
+  {
+   "qui": "Jean-Philippe|C",
+   "url": "img/direct/jean-philippe-c.jpg",
+   "date": "2026-12-09T16:34:20.663Z"
+  },
+  {
+   "qui": "Muriel|B",
+   "url": "img/direct/muriel-b.jpg",
+   "date": "2026-12-09T09:20:09.214Z"
+  },
   {
    "qui": "Abdel|A",
    "url": "img/direct/abdel-a.jpg",
@@ -32,16 +44,6 @@
    "qui": "Quentin|R",
    "url": "img/direct/quentin-r.jpg",
    "date": "2026-12-04T13:10:59.641Z"
-  },
-  {
-   "qui": "Cyril|F",
-   "url": "img/direct/cyril-f.jpg",
-   "date": "2026-12-04T12:15:37.339Z"
-  },
-  {
-   "qui": "Céline|H",
-   "url": "img/direct/celine-h.jpg",
-   "date": "2026-12-03T15:22:11.369Z"
   }
  ],
  "fleches": [
@@ -116,8 +118,16 @@
   {
    "qui": "Quentin|R",
    "date": "2026-12-04T12:53:50.521Z"
+  },
+  {
+   "qui": "Muriel|B",
+   "date": "2026-12-09T09:22:57.074Z"
+  },
+  {
+   "qui": "Jean-Philippe|C",
+   "date": "2026-12-09T16:35:11.088Z"
   }
  ],
  "plus": [],
- "maj": "2026-12-08T10:46:50.000Z"
+ "maj": "2026-12-09T22:18:47.000Z"
 }
