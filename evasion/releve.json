@@ -22,9 +22,15 @@
   "Quentin|R": "img/direct/quentin-r.jpg",
   "Abdel|A": "img/direct/abdel-a.jpg",
   "Muriel|B": "img/direct/muriel-b.jpg",
-  "Jean-Philippe|C": "img/direct/jean-philippe-c.jpg"
+  "Jean-Philippe|C": "img/direct/jean-philippe-c.jpg",
+  "Ludovic|G": "img/direct/ludovic-g.jpg"
  },
  "recents": [
+  {
+   "qui": "Ludovic|G",
+   "url": "img/direct/ludovic-g.jpg",
+   "date": "2026-12-11T13:54:57.517Z"
+  },
   {
    "qui": "Jean-Philippe|C",
    "url": "img/direct/jean-philippe-c.jpg",
@@ -39,11 +45,6 @@
    "qui": "Abdel|A",
    "url": "img/direct/abdel-a.jpg",
    "date": "2026-12-08T07:00:30.537Z"
-  },
-  {
-   "qui": "Quentin|R",
-   "url": "img/direct/quentin-r.jpg",
-   "date": "2026-12-04T13:10:59.641Z"
   }
  ],
  "fleches": [
@@ -129,5 +130,5 @@
   }
  ],
  "plus": [],
- "maj": "2026-12-09T22:18:47.000Z"
+ "maj": "2026-12-11T21:18:56.000Z"
 }
