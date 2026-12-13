@@ -23,9 +23,15 @@
   "Abdel|A": "img/direct/abdel-a.jpg",
   "Muriel|B": "img/direct/muriel-b.jpg",
   "Jean-Philippe|C": "img/direct/jean-philippe-c.jpg",
-  "Ludovic|G": "img/direct/ludovic-g.jpg"
+  "Ludovic|G": "img/direct/ludovic-g.jpg",
+  "Maxime|M": "img/direct/maxime-m.jpg"
  },
  "recents": [
+  {
+   "qui": "Maxime|M",
+   "url": "img/direct/maxime-m.jpg",
+   "date": "2026-12-13T16:42:20.316Z"
+  },
   {
    "qui": "Ludovic|G",
    "url": "img/direct/ludovic-g.jpg",
@@ -40,11 +46,6 @@
    "qui": "Muriel|B",
    "url": "img/direct/muriel-b.jpg",
    "date": "2026-12-09T09:20:09.214Z"
-  },
-  {
-   "qui": "Abdel|A",
-   "url": "img/direct/abdel-a.jpg",
-   "date": "2026-12-08T07:00:30.537Z"
   }
  ],
  "fleches": [
@@ -127,8 +128,12 @@
   {
    "qui": "Jean-Philippe|C",
    "date": "2026-12-09T16:35:11.088Z"
+  },
+  {
+   "qui": "Maxime|M",
+   "date": "2026-12-13T16:33:36.138Z"
   }
  ],
  "plus": [],
- "maj": "2026-12-11T21:18:56.000Z"
+ "maj": "2026-12-13T18:20:20.000Z"
 }
