@@ -92,21 +92,44 @@ def evasion(dossier):
     photos, gardes = {}, set()
     for qui, url in d['photos'].items():
         nom = slug(qui.replace('|', ' ')) + '.jpg'
-        if image(url, os.path.join(rep, nom)):
+        if image(url, os.path.join(rep, nom), 1600):   # taille d'envoi (1200 px au plus) : sert aussi de sauvegarde
             photos[qui] = 'img/direct/' + nom
             gardes.add(nom)
     for nom in (os.listdir(rep) if os.path.isdir(rep) else []):
         if nom not in gardes:
             os.remove(os.path.join(rep, nom))
     recents = [dict(r, url=photos[r['qui']]) for r in d.get('recents', []) if r.get('qui') in photos]
-    sortie = {'ok': True, 'photos': photos, 'recents': recents, 'fleches': d.get('fleches', []), 'plus': d.get('plus', [])}
     f = os.path.join(dossier, 'evasion', 'releve.json')
     ancien = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    # dates d'envoi : le service ne donne que les quatre dernières, on garde donc celles déjà relevées
+    # tant que la photo n'a pas changé (même identifiant Drive)
+    ids = {q: id_drive(d['photos'][q]) for q in photos}
+    vus = {r['qui']: r['date'] for r in d.get('recents', []) if r.get('qui') in photos and r.get('date')}
+    dates = {q: v for q, v in ancien.get('dates', {}).items() if q in ids and ancien.get('ids', {}).get(q) == ids[q]}
+    dates.update(vus)
+    # souvenirs partagés : photos en pleine taille d'envoi, image fixe pour les vidéos
+    rs, souvenirs = os.path.join(dossier, 'evasion', 'souvenirs'), ancien.get('souvenirs', [])
+    try:
+        e = json.loads(lire(EV.replace('action=liste', 'action=souvenirs') + '&t=1'))
+        if e.get('ok') and isinstance(e.get('souvenirs'), list):
+            souvenirs, gs = [], set()
+            for x in e['souvenirs']:
+                nom = re.sub(r'[^-\w]', '', str(x.get('id', ''))) + '.jpg'
+                if nom != '.jpg' and image('https://lh3.googleusercontent.com/d/%s' % x['id'], os.path.join(rs, nom), 1600):
+                    souvenirs.append(dict(x, url='img/souvenirs/' + nom))
+                    gs.add(nom)
+            for nom in (os.listdir(rs) if os.path.isdir(rs) else []):
+                if nom not in gs:
+                    os.remove(os.path.join(rs, nom))
+    except Exception as x:  # noqa — on garde les souvenirs du relevé précédent
+        print("L'Évasion : souvenirs non relevés :", x)
+    sortie = {'ok': True, 'photos': photos, 'recents': recents, 'fleches': d.get('fleches', []), 'plus': d.get('plus', []),
+              'ids': ids, 'dates': dates, 'souvenirs': souvenirs}
     # la date ne change que si le contenu change (pas d'enregistrement inutile toutes les 30 minutes)
     sortie['maj'] = ancien.get('maj') if ancien and {k: v for k, v in ancien.items() if k != 'maj'} == sortie else \
         __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     json.dump(sortie, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print("L'Évasion : %d portraits, %d inscrits aux fléchettes" % (len(photos), len(sortie['fleches'])))
+    print("L'Évasion : %d portraits, %d souvenirs, %d inscrits aux fléchettes" % (len(photos), len(souvenirs), len(sortie['fleches'])))
 
 
 def main(dossier):

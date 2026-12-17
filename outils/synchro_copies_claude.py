@@ -246,8 +246,9 @@ def synchroniser(travail, site, releve):
         r = os.path.join(releve, 'evasion')
         if os.path.exists(os.path.join(r, 'releve.json')):
             fichiers['releve.json'] = open(os.path.join(r, 'releve.json'), 'rb').read()
-            for f in sorted(os.listdir(os.path.join(r, 'direct'))):
-                fichiers['img/direct/' + f] = open(os.path.join(r, 'direct', f), 'rb').read()
+            for sous in ('direct', 'souvenirs'):
+                for f in (sorted(os.listdir(os.path.join(r, sous))) if os.path.isdir(os.path.join(r, sous)) else []):
+                    fichiers['img/%s/%s' % (sous, f)] = open(os.path.join(r, sous, f), 'rb').read()
         else:
             notes.append('relevé L\'Évasion absent : portraits non mis à jour')
     html = html.rstrip('\n') + '\n<!-- copie Claude : %s@%s -->' % (site['depot'], tete[:12])
