@@ -28,9 +28,15 @@
   "Christophe|L": "img/direct/christophe-l.jpg",
   "Vijitha|C": "img/direct/vijitha-c.jpg",
   "Jacques|B": "img/direct/jacques-b.jpg",
-  "David|G": "img/direct/david-g.jpg"
+  "David|G": "img/direct/david-g.jpg",
+  "Hervé|L": "img/direct/herve-l.jpg"
  },
  "recents": [
+  {
+   "qui": "Hervé|L",
+   "url": "img/direct/herve-l.jpg",
+   "date": "2026-12-17T09:05:06.968Z"
+  },
   {
    "qui": "David|G",
    "url": "img/direct/david-g.jpg",
@@ -45,11 +51,6 @@
    "qui": "Vijitha|C",
    "url": "img/direct/vijitha-c.jpg",
    "date": "2026-12-16T13:18:48.028Z"
-  },
-  {
-   "qui": "Christophe|L",
-   "url": "img/direct/christophe-l.jpg",
-   "date": "2026-12-15T15:00:32.997Z"
   }
  ],
  "fleches": [
@@ -159,5 +160,79 @@
   }
  ],
  "plus": [],
- "maj": "2026-12-16T21:38:31.000Z"
+ "ids": {
+  "Chris|F": "1muCkPnhE6hq7dlsPiQidAmMNE3-rPWLu",
+  "Aurélie|S": "1NJTpAzJLgg9bD9rwgCN4qqf6wWfnCIXY",
+  "Benoit|V": "1gTInES88vn6pLbJoRkBAPEJ4tU_yPFGO",
+  "Emeline|V": "1Q4xgQlyVHsZdwVfT3FHE5JwlmFRMIH4a",
+  "Guillaume|D": "19bHWqrSDSKKYmgSlx80d2z3Dy2kSWfNT",
+  "François|V": "1xzmxH-cT-DJy5Pu2LVKsXm8f_I1x3ZOA",
+  "Eva|F": "1nqc10QonRMLpl2YPSmRTc10m52OLRz45",
+  "Sylviane|H": "15bmbaxBrS-4canms9ZHkljAgDpt5IprR",
+  "Fayçal|M": "1m_Uln8V8rbTfu5ZBIy_ERrR6q_KfmwVD",
+  "Pauline|M": "1RcEV7Q4NwvqYnESgb9mvo2ZvtfJUdqB_",
+  "Kevin|M": "163iy2qGIcdF330-kx7DjJA5y61dTRijj",
+  "Daniela|V": "1HOWqkgOXd68RZWqb5SBcEfkYXVYhXM7J",
+  "Esteban|G": "1o25GPFYaYFlY3gwu5LFCnvV238Je1ssN",
+  "Jean-Baptiste|B": "1zCFleU8fStPaiSXzVAIfEsfiZoK_K3T_",
+  "Mathilde|B": "1V1MX-E86qY9ovkqlGQDQ6Vh-ZllxptNK",
+  "Céline|H": "1G3E1L9chtSyjS-OVx83rH3VVHgDZqHgU",
+  "Cyril|F": "1teuLlD7TK6QzbS0FCPnyjL-migkZEif2",
+  "Quentin|R": "1LjS_1RwbutEn5QKG67t7HBJ1zz_goqEz",
+  "Abdel|A": "1iKH38x-jKXWH1H94qAtJflS2EaAuEphd",
+  "Muriel|B": "1QO7PXrCMBNMC3k_ruODcmgVRB67VMfD8",
+  "Jean-Philippe|C": "1E96QL4_L0rutoEE2iaHVNq-ZDyyR0v0Z",
+  "Ludovic|G": "1BVe8pvoKs3zrMNH666dq2nIrHCYyqges",
+  "Maxime|M": "1Njr5aq3UE7tbZZje32hGWU-L4OirD-_y",
+  "Pieric|R": "1FF-WVWsclhaUkNTazIZ9BWBSzrlgZLv8",
+  "Christophe|L": "1k1hln7Q6hO4Hi5E7rpCuIYlX35gShy6M",
+  "Vijitha|C": "1KrCDaRVl7NmCOpUWe-7_jRt25DCIJMiy",
+  "Jacques|B": "1bkKYdlz0NWvIIIyT-D2BQ7HjUiqqY7Wn",
+  "David|G": "1KPHfAq2SJQHEQx9VVsoRADTobii4QyXp",
+  "Hervé|L": "19U3GF4IPFAvAmhx8Q7obdeZ1HmAcwXFE"
+ },
+ "dates": {
+  "Hervé|L": "2026-12-17T09:05:06.968Z",
+  "David|G": "2026-12-16T13:24:15.398Z",
+  "Jacques|B": "2026-12-16T13:19:12.116Z",
+  "Vijitha|C": "2026-12-16T13:18:48.028Z"
+ },
+ "souvenirs": [
+  {
+   "qui": "Henri|P",
+   "type": "image",
+   "id": "1zPOKB8pp7tMrq7_yCkcUGGEAqwP7dBC-",
+   "url": "img/souvenirs/1zPOKB8pp7tMrq7_yCkcUGGEAqwP7dBC-.jpg",
+   "date": "2026-12-01T10:20:21.306Z"
+  },
+  {
+   "qui": "Henri|P",
+   "type": "image",
+   "id": "1uMf0GSAzvpZj9dPiQPE2-Qc4tlEYXTWI",
+   "url": "img/souvenirs/1uMf0GSAzvpZj9dPiQPE2-Qc4tlEYXTWI.jpg",
+   "date": "2026-12-01T10:20:15.692Z"
+  },
+  {
+   "qui": "Henri|P",
+   "type": "image",
+   "id": "1UbWbFhR_hYryckf_ExN4Ve6pJ4WBUnxB",
+   "url": "img/souvenirs/1UbWbFhR_hYryckf_ExN4Ve6pJ4WBUnxB.jpg",
+   "date": "2026-12-01T10:20:09.971Z"
+  },
+  {
+   "qui": "Henri|P",
+   "type": "image",
+   "id": "1jiKzSuDHkBfC3fhdavKJZeamG5i737_o",
+   "url": "img/souvenirs/1jiKzSuDHkBfC3fhdavKJZeamG5i737_o.jpg",
+   "date": "2026-12-01T10:20:03.894Z"
+  },
+  {
+   "qui": "Henri|P",
+   "type": "image",
+   "id": "1SZM9ot3tuKnsJascy4iNy2GBJT1XVtIp",
+   "url": "img/souvenirs/1SZM9ot3tuKnsJascy4iNy2GBJT1XVtIp.jpg",
+   "date": "2026-12-01T10:19:58.665Z"
+  }
+ ],
+ "maj": "2026-12-17T09:25:19.000Z"
 }
