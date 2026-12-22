@@ -7,7 +7,7 @@
 <meta name="description" content="Stéphanie et Henri renouvellent leurs vœux le samedi 20 mars 2027, puis cap sur la Seine : invitation, programme, trombinoscope des marins, réponses et souvenirs.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="20 ans sur la Seine — Stéphanie & Henri">
-<meta property="og:description" content="Vingt ans après le 14 février 2007, on se redit oui : vœux à 10 h, embarquement à 13 h 30 pour une croisière rock'n'roll sur la Seine, samedi 20 mars 2027. Embarquez !">
+<meta property="og:description" content="Vingt ans après le 14 février 2007, on se redit oui : vœux à 10 h, embarquement à 13 h 30 pour une croisière sur la Seine, samedi 20 mars 2027. Dress code : marin. Embarquez !">
 <meta property="og:image" content="https://perezhenricontact-a11y.github.io/20ANSSEINE/img/apercu-partage.jpg">
 <meta property="og:url" content="https://perezhenricontact-a11y.github.io/20ANSSEINE/">
 <meta name="twitter:card" content="summary_large_image">
@@ -670,12 +670,9 @@ footer small{opacity:.7}
     </div>
     <div class="hero-cote">
     <div class="carousel" id="carousel" aria-roledescription="carrousel" aria-label="Les affiches de la croisière">
-      <img src="img/affiche-voyage.jpg" class="active" alt="Affiche : 20 ans après, le plus beau voyage, c'est nous. Stéphanie et Henri sur une vedette en bois sur la Seine, avec leurs trois chiens et leur chat." data-full="img/affiche-voyage.jpg">
-      <img src="img/affiche-grease.jpg" alt="Affiche rétro « Grease sur Seine » : Stéphanie et Henri dansent le rock sur le pont d'un bateau, Tour Eiffel en arrière-plan." data-full="img/affiche-grease.jpg">
-      <img src="img/affiche-abord.jpg" alt="Affiche « 20 ans d'amour, on remonte à bord ! » : Stéphanie et Henri en capitaines de la Marine, la tribu à poils en matelots, dans un canot sur la Seine." data-full="img/affiche-capitaines.jpg">
+      <img src="img/affiche-abord.jpg" class="active" alt="Affiche « 20 ans d'amour, on remonte à bord ! » : Stéphanie et Henri en capitaines de la Marine, la tribu à poils en matelots, dans un canot sur la Seine." data-full="img/affiche-capitaines.jpg">
       <img src="img/affiche-capitaines-2.jpg" alt="Affiche « Le 20 mars 2027 » : Stéphanie et Henri en capitaines de la Marine, les quatre matelots à poils devant eux, dans le canot sur la Seine." data-full="img/affiche-capitaines-2-grand.jpg">
       <img src="img/affiche-capitaines-quai.jpg" alt="Stéphanie et Henri en capitaines accoudés au bastingage, les quatre matelots à poils sur la banquette, la Seine et la tour Eiffel au coucher du soleil." data-full="img/affiche-capitaines-quai-grand.jpg">
-      <img src="img/affiche-rock.jpg" alt="Affiche « 20 ans d'amour, on remonte à bord ! » : Stéphanie et Henri en rockeurs dans un canot sur la Seine avec la tribu à poils." data-full="img/affiche-rock.jpg">
       <button class="car-nav prev" type="button" id="car-prev" aria-label="Affiche précédente">‹</button>
       <button class="car-nav next" type="button" id="car-next" aria-label="Affiche suivante">›</button>
       <div class="dots" id="dots"></div>
@@ -775,8 +772,8 @@ footer small{opacity:.7}
             </div>
           </div>
           <div class="card">
-            <div class="eyebrow" style="font-size:1.6rem">Dress code : rock chic</div>
-            <p class="lead" style="font-size:1rem;margin:6px 0 0">L'esprit de l'affiche, sans obligation de danser : on vient pour la Seine, les retrouvailles et les photos.</p>
+            <div class="eyebrow" style="font-size:1.6rem">Dress code : marin ⚓</div>
+            <p class="lead" style="font-size:1rem;margin:6px 0 0">Tout l'équipage en marin, comme sur l'affiche : marinière, rayures, bleu marine et blanc, casquette ou béret à pompon. Pas d'obligation de danser : on vient pour la Seine, les retrouvailles et les photos.</p>
             <div class="dress" id="dress"></div>
           </div>
         </div>
@@ -1296,7 +1293,7 @@ const CONFIG = {
   dateLimiteConfirmee: false,   // 20 février 2027 proposé (un mois avant)
   navire: { nom: 'Vedette privatisée sur la Seine', compagnie: 'Compagnie et bateau à confirmer', quai: 'Quai d\'embarquement à confirmer (Paris)', confirme: false },
   voiture: 'Cadillac ou voiture de collection à définir',
-  tenue: { titre: 'Rock chic', note: 'Cuir, foulard, touche de rouge… et des chaussures confortables pour le pont' },
+  tenue: { titre: 'Marin', note: 'Marinière, bleu marine et blanc, casquette ou bachi… et des chaussures confortables pour le pont' },
   motCle: 'SEINE-20',
   mailReponse: 'perez.henri.contact@gmail.com',
   formulaireUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdfyFYIhxCHG0TKyMtQvldGa-1vx7dskkfBsSNMivDm2UO0Bg/viewform',   // formulaire Google de réponse
@@ -1325,9 +1322,9 @@ const CONFIG = {
     { h: 'Soir', titre: 'Retour à quai', texte: 'Dernière photo d\'équipage, dernier verre, et le quai qui se rapproche trop vite.', tbc: 'Horaire à caler', img: 'img/affiche-grease.jpg' }
   ],
   dress: [
-    { t: 'Elles', s: 'Robe ou jupe, foulard noué, baskets ou talons : ce qui vous plaît.' },
-    { t: 'Eux', s: 'Perfecto ou veste, chemise rouge bienvenue : l\'esprit 2007.' },
-    { t: 'Tous', s: 'Une touche de rouge, de marine ou d\'or pour être raccord avec l\'affiche.' },
+    { t: 'Tous en marin', s: 'Marinière ou rayures, bleu marine et blanc : c\'est le dress code du jour.' },
+    { t: 'Sur la tête', s: 'Casquette de capitaine, bachi à pompon rouge ou béret : à vous de choisir votre grade.' },
+    { t: 'Les détails', s: 'Foulard rouge, ancre, cordage, boutons dorés : plus c\'est marin, mieux c\'est.' },
     { t: 'À bord', s: 'Une petite laine pour le pont : en mars, la Seine rafraîchit encore.' }
   ],
   // Les hôtes en tête du trombinoscope (un cadre par couple d'hôtes, comme sur le site des 60 ans). Mettre [] pour retirer le cadre et laisser toute la place aux invités.
@@ -1404,6 +1401,9 @@ const CONFIG = {
     ['Serris · pour se faire plaisir', 'Ki Space Hotel & Spa', 'Hôtel avec spa', '4 avenue Johannes Gutenberg, 77700 Serris', '', '']
   ],
   galerie: [
+    { era: 'auj', src: 'img/affiche-voyage.jpg', cap: 'Affiche : « 20 ans après, le plus beau voyage, c\'est nous »', wide: false },
+    { era: 'auj', src: 'img/affiche-grease.jpg', cap: 'Affiche rétro « Grease sur Seine »' },
+    { era: 'auj', src: 'img/affiche-rock.jpg', cap: 'Affiche rock : « 20 ans d\'amour, on remonte à bord ! »' },
     { era: 'cheeky', src: 'img/hotes-marins.jpg', cap: 'Les hôtes en marins : porté acrobatique, rayures et casquettes', wide: true },
     { era: 'cheeky', src: 'img/marin-danse-nb.jpg', cap: 'Les Cheeky Dancers en tenue de marin : le rock, version pont de navire', wide: true },
     { era: 'cheeky', src: 'img/marin-killer-boogie.jpg', cap: '« The Serris\' Killer Boogie Dancers » : bouée, phare et cordage' },
@@ -2208,7 +2208,7 @@ $('#programme-badge').innerHTML = CONFIG.programmeConfirme ? '' : '<span class="
     '<div class="info"><h3>Le bateau : embarquement à ' + esc(CONFIG.embarquement.heure) + '</h3><p><b>' + esc(CONFIG.navire.quai) + '</b></p><p>' + esc(CONFIG.navire.nom) + ' · ' + esc(CONFIG.navire.compagnie) + '. Embarquement à 13 h 30, départ vers 14 h : un bateau n\'attend pas, même les marins d\'eau douce.</p>' + itin(CONFIG.adresses.quai) + (CONFIG.navire.confirme ? '' : tbc) + '</div>' +
     '<div class="info"><h3>Venir, se garer, dormir</h3><p>Covoiturage possible depuis les vœux. Métro et parkings proches du quai : précisés dès que l\'embarcadère est fixé. Pour dormir sur place : <a href="#hotels">notre sélection d\'hôtels</a>.</p>' + tbc + '</div>' +
     '<div class="info"><h3>Nous joindre</h3>' + contacts + '<p>Mot de passe en tête d\'objet de vos mails : <b>' + esc(CONFIG.motCle) + '</b></p></div>' +
-    '<div class="info"><h3>Bon à savoir</h3><p>Tenue du jour : rock chic. Photo du trombinoscope : en marin. La tribu à poils reste à la maison. Pas de danse imposée : on vient pour la Seine et les retrouvailles. Cadeaux : votre présence, une chanson à dédier, ou un souvenir à raconter sur le pont.</p></div>';
+    '<div class="info"><h3>Bon à savoir</h3><p>Dress code du jour : marin (marinière, bleu et blanc, casquette ou bachi). Photo du trombinoscope : en marin aussi. La tribu à poils reste à la maison. Pas de danse imposée : on vient pour la Seine et les retrouvailles. Cadeaux : votre présence, une chanson à dédier, ou un souvenir à raconter sur le pont.</p></div>';
 })();
 const STUDIO_THEME = { site: CONFIG.siteUrl || (location.origin + location.pathname), ok: m => toast(m),
   fete: "de marin pour les « 20 ans sur la Seine » de Stéphanie et Henri",
