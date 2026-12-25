@@ -459,8 +459,13 @@
    "statut": "attente"
   },
   {
+   "avecVient": true,
    "cle": "marco-a",
-   "statut": "attente"
+   "photoDuo": "seine20/marco-a-duo.jpg",
+   "quand": "À l'embarquement",
+   "quandAcc": "À l'embarquement",
+   "recu": "2026-12-25T16:56:30.103Z",
+   "statut": "oui"
   },
   {
    "cle": "jeanmarie-l",
