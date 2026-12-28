@@ -261,6 +261,36 @@
    "cle": "oceanne-b",
    "recu": "2026-12-19T06:48:03.338Z",
    "statut": "oui"
+  },
+  {
+   "acc": 0,
+   "cle": "joel-b",
+   "recu": "2026-12-28T06:57:40.559Z",
+   "statut": "non"
+  },
+  {
+   "acc": 0,
+   "cle": "didine",
+   "recu": "2026-12-28T06:57:48.173Z",
+   "statut": "non"
+  },
+  {
+   "acc": 0,
+   "cle": "thanh-b",
+   "recu": "2026-12-28T06:58:11.601Z",
+   "statut": "non"
+  },
+  {
+   "acc": 0,
+   "cle": "herve-p",
+   "recu": "2026-12-28T06:58:19.430Z",
+   "statut": "peut-etre"
+  },
+  {
+   "acc": 1,
+   "cle": "francis",
+   "recu": "2026-12-28T06:58:26.716Z",
+   "statut": "peut-etre"
   }
  ],
  "seine20": [
@@ -469,6 +499,7 @@
   },
   {
    "cle": "jeanmarie-l",
+   "photoDuo": "seine20/jeanmarie-l-duo.jpg",
    "statut": "attente"
   },
   {
