@@ -291,6 +291,24 @@
    "cle": "francis",
    "recu": "2026-12-28T06:58:26.716Z",
    "statut": "peut-etre"
+  },
+  {
+   "acc": 0,
+   "cle": "andre-p",
+   "recu": "2026-12-29T07:09:44.985Z",
+   "statut": "oui"
+  },
+  {
+   "acc": 0,
+   "cle": "cyrille-l",
+   "recu": "2026-12-29T07:10:07.368Z",
+   "statut": "oui"
+  },
+  {
+   "acc": 1,
+   "cle": "caroline-b",
+   "recu": "2026-12-29T07:10:14.769Z",
+   "statut": "peut-etre"
   }
  ],
  "seine20": [
@@ -481,8 +499,10 @@
    "statut": "peut-etre"
   },
   {
+   "avecVient": true,
    "cle": "annesophie-t",
-   "statut": "attente"
+   "recu": "2026-12-29T06:12:29.664Z",
+   "statut": "oui"
   },
   {
    "cle": "cathy",
