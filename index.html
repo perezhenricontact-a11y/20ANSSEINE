@@ -645,6 +645,8 @@ footer small{opacity:.7}
 .hp-cadre{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:94vw;border-radius:26px;padding:10px;
   background:linear-gradient(145deg,#f3d98c,#a87a26 50%,#6b4a14);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .hp-cadre video{width:100%;height:100%;object-fit:contain;border-radius:18px;background:#000;display:block}
+.hp-son{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);border:3px solid #f6efe0;background:var(--rouge);color:#fff;font-weight:900;font-size:1rem;padding:10px 18px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);white-space:nowrap}
+.hp-son[hidden]{display:none}
 .hp-fermer{position:absolute;top:-14px;right:-14px;width:42px;height:42px;border-radius:50%;border:3px solid #f6efe0;background:var(--rouge);color:#fff;font-size:22px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.hublot-play{transition:none}}
 .acces{margin-top:22px;position:relative;background:var(--paper);border:3px double var(--marine,#13294b);border-radius:18px;padding:22px;
@@ -1352,7 +1354,8 @@ footer small{opacity:.7}
 <audio id="audio" src="media/bande-son.mp3" loop preload="none"></audio>
 <div class="hublot-plein" id="hublot-plein" hidden role="dialog" aria-modal="true" aria-label="Nos vœux pour 2027 en vidéo">
   <div class="hp-cadre"><video id="hp-video" src="media/voeux-2027.mp4" poster="img/voeux-2027-affiche.jpg" controls playsinline preload="none"></video>
-  <button type="button" class="hp-fermer" id="hp-fermer" aria-label="Fermer la vidéo">×</button></div>
+  <button type="button" class="hp-fermer" id="hp-fermer" aria-label="Fermer la vidéo">×</button>
+  <button type="button" class="hp-son" id="hp-son" hidden>🔊 Activer le son</button></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1371,11 +1374,11 @@ const CONFIG = {
   // Renouvellement des vœux en présence de Philippe Descrouet, maire de Serris et président de Val d'Europe Agglomération (VEA) — précisé par Henri le 08/11/2026.
   // Lieu confirmé par Henri le 08/11/2026 : hôtel de ville de Serris. L'ensemble de l'équipe municipale est convié aux vœux, ainsi que quelques amis.
   voeux: { heure: '10 h 00', lieu: 'Hôtel de ville de Serris', officiant: 'en présence de Philippe Descrouet, maire de Serris et président de Val d\'Europe Agglomération (VEA), ami des mariés', officiantCourt: 'avec le maire de Serris', convies: 'L\'ensemble de l\'équipe municipale est convié, ainsi que quelques amis.', confirme: true },
-  finEvenement: '2027-03-20T19:00:00+01:00',   // fin indicative (retour à quai) pour l'agenda
+  finEvenement: '2027-03-20T18:00:00+01:00',   // bateau La Siesta privatisé 13 h – 18 h (budget du 29/12/2026)
   embarquement: { heure: '13 h 30', confirme: true },   // embarquement 13 h 30 (confirmé par Henri le 02/11/2026)
   dateLimiteReponse: '2027-02-20',
   dateLimiteConfirmee: false,   // 20 février 2027 proposé (un mois avant)
-  navire: { nom: 'Vedette privatisée sur la Seine', compagnie: 'Compagnie et bateau à confirmer', quai: 'Escale Alfortville Chinagora (Seine et Marne)', confirme: false },   // quai fixé le 29/12/2026 : plan d'accès dans l'onglet Programme
+  navire: { nom: 'Bateau La Siesta, privatisé', compagnie: 'Croisière de 2 h 30, retour à quai vers 18 h', quai: 'Escale Alfortville Chinagora (Seine et Marne)', confirme: false },   // quai fixé le 29/12/2026 : plan d'accès dans l'onglet Programme
   voiture: 'Cadillac ou voiture de collection à définir',
   tenue: { titre: 'Marin', note: 'Marinière, bleu marine et blanc, casquette ou bachi… et des chaussures confortables pour le pont' },
   motCle: 'SEINE-20',
@@ -1790,11 +1793,29 @@ const JUKE = (() => {
   /* lue une seule fois, sans le son (seule lecture automatique permise par les navigateurs) ; à la fin, le bouton ▶ invite à la revoir avec le son */
   apercu.addEventListener('ended', () => h.classList.add('fini'));
   let musique = false;
+  const son = $('#hp-son');
+  let accueil = false;
   const ouvrir = () => {
     musique = JUKE.joue(); if (musique) JUKE.stop();
+    accueil = false; son.hidden = true;
     plein.hidden = false; v.currentTime = 0; v.muted = false; v.play().catch(() => { }); fermer.focus();
   };
-  const clore = () => { v.pause(); plein.hidden = true; h.focus(); if (musique) JUKE.start(); musique = false; };
+  let geste = false; plein.addEventListener('pointerdown', () => { geste = true; }, true);
+  const clore = () => {
+    v.pause(); plein.hidden = true; son.hidden = true; if (!accueil) h.focus();
+    let off = false; try { off = localStorage.getItem('musique-off') === '1'; } catch (e) { }
+    if (musique || (accueil && geste && !off && !JUKE.joue())) JUKE.start();   // après la vidéo d'accueil, la musique prend le relais
+    musique = false; accueil = false;
+  };
+  /* À chaque connexion (une fois par visite) : la vidéo des vœux s'ouvre en grand et se lit toute seule.
+     Les navigateurs imposent le silence au départ : le bouton « Activer le son » (ou un toucher sur la vidéo) remet le son. */
+  son.addEventListener('click', e => { e.stopPropagation(); v.muted = false; son.hidden = true; v.play().catch(() => { }); });
+  v.addEventListener('ended', () => { if (!plein.hidden) clore(); });
+  let vue = false; try { vue = sessionStorage.getItem('voeux-vus') === '1'; sessionStorage.setItem('voeux-vus', '1'); } catch (e) { }
+  if (!vue && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    accueil = true; plein.hidden = false; v.muted = true; v.currentTime = 0;
+    v.play().then(() => { son.hidden = false; }).catch(() => { son.hidden = false; son.textContent = '▶ Voir nos vœux'; son.onclick = e => { e.stopPropagation(); v.muted = false; son.hidden = true; v.play().catch(() => { }); }; });
+  }
   h.addEventListener('click', ouvrir);
   fermer.addEventListener('click', clore);
   plein.addEventListener('click', e => { if (e.target === plein) clore(); });
