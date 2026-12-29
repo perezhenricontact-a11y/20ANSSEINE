@@ -615,6 +615,44 @@ footer small{opacity:.7}
 @media(max-width:620px){.studio-ligne{grid-template-columns:1fr}.studio-qr{display:none}}
 
 .studio-ia{--studio-c:#0B3D66;--studio-a:#C62828;--studio-bg:#F4F8FC}
+.hublot-zone{display:flex;align-items:center;gap:18px;margin:-4px 0 18px;flex-wrap:wrap;justify-content:center}
+.hublot{position:relative;width:212px;height:212px;flex:none;border:0;border-radius:50%;padding:17px;cursor:pointer;
+  background:radial-gradient(circle at 32% 28%,#fbe7ad 0,#d9ac4d 28%,#a87a26 55%,#6b4a14 82%,#3f2b0b 100%);
+  box-shadow:0 14px 30px rgba(10,25,45,.35),inset 0 0 0 2px #f3d98c,inset 0 0 0 7px #8a6420,inset 0 0 0 9px #e8c877}
+.hublot:focus-visible{outline:3px solid var(--rouge);outline-offset:4px}
+.hublot .rivet{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff4cf,#c99a3b 55%,#5e4210);box-shadow:0 1px 1px rgba(0,0,0,.45)}
+.hublot-verre{display:block;position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0b1a2e;
+  box-shadow:inset 0 0 0 4px #4a3510,inset 0 0 22px rgba(0,0,0,.65)}
+.hublot-verre video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.hublot-reflet{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse 60% 38% at 32% 22%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 100%)}
+.hublot-play{position:absolute;right:8px;bottom:12px;width:50px;height:50px;border-radius:50%;background:var(--rouge);color:#fff;
+  display:grid;place-items:center;font-size:20px;padding-left:4px;box-shadow:0 4px 12px rgba(0,0,0,.35);border:3px solid #f6efe0;transition:transform .2s}
+.hublot:hover .hublot-play{transform:scale(1.08)}
+.hublot-txt{max-width:230px;text-align:left}
+.hublot-txt b{display:block;font-family:var(--f-display);font-size:1.3rem;line-height:1.15;margin:2px 0 6px;color:var(--marine,#13294b)}
+.hublot-txt span{font-size:.92rem;color:var(--ink-2,#4a5868)}
+.hublot-plein{position:fixed;inset:0;z-index:200;background:rgba(6,16,30,.88);display:grid;place-items:center;padding:18px}
+.hublot-plein[hidden]{display:none}
+.hp-cadre{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:94vw;border-radius:26px;padding:10px;
+  background:linear-gradient(145deg,#f3d98c,#a87a26 50%,#6b4a14);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.hp-cadre video{width:100%;height:100%;object-fit:contain;border-radius:18px;background:#000;display:block}
+.hp-fermer{position:absolute;top:-14px;right:-14px;width:42px;height:42px;border-radius:50%;border:3px solid #f6efe0;background:var(--rouge);color:#fff;font-size:22px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.hublot-play{transition:none}}
+.acces{margin-top:22px;position:relative;background:var(--paper);border:3px double var(--marine,#13294b);border-radius:18px;padding:22px;
+  box-shadow:0 0 0 6px var(--paper),0 0 0 8px #c9a24a,var(--shadow)}
+.acces h3{font-family:var(--f-display);font-size:1.45rem;margin:2px 0 4px}
+.acces .acces-grille{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:14px}
+@media (max-width:760px){.acces .acces-grille{grid-template-columns:1fr}}
+.acces figure{margin:0;border:2px solid var(--marine,#13294b);border-radius:10px;overflow:hidden;position:relative}
+.acces figure img{width:100%;display:block}
+.acces .acces-photo{margin-top:12px}
+.acces ul{list-style:none;padding:0;margin:0 0 10px}
+.acces li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.acces li b{color:var(--rouge)}
+.acces .acces-bandeau{background:var(--marine,#13294b);color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;margin-top:10px}
+.acces .acces-bandeau span{display:block;font-weight:400;font-size:.9rem;opacity:.9}
 </style>
 </head>
 <body>
@@ -723,12 +761,21 @@ footer small{opacity:.7}
             <div class="ticket-foot">
               <a class="btn btn-primary" href="#reponse">Je réponds</a>
               <a class="btn btn-ghost" href="#programme">Voir le programme</a>
+              <a class="btn btn-ghost" href="#programme" onclick="setTimeout(function(){var a=document.getElementById('acces');if(a)a.scrollIntoView({behavior:'smooth'});},350)">Plan d'accès</a>
               <button class="btn btn-ghost" type="button" id="ics-main">Ajouter à mon agenda</button>
               <span class="badge gold" style="color:var(--or);border-color:var(--or)">Mot de passe : <span id="f-motcle">—</span></span>
             </div>
           </div>
         </div>
         <div class="card prose">
+          <div class="hublot-zone">
+            <button type="button" class="hublot" id="hublot" aria-label="Regarder en grand, avec le son, la vidéo de nos vœux pour 2027">
+              <span class="hublot-verre"><video id="hublot-video" src="media/voeux-2027.mp4" poster="img/voeux-2027-affiche.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="hublot-reflet"></span></span>
+              <span class="rivet" style="transform:rotate(0deg) translate(97px)"></span><span class="rivet" style="transform:rotate(45deg) translate(97px)"></span><span class="rivet" style="transform:rotate(90deg) translate(97px)"></span><span class="rivet" style="transform:rotate(135deg) translate(97px)"></span><span class="rivet" style="transform:rotate(180deg) translate(97px)"></span><span class="rivet" style="transform:rotate(225deg) translate(97px)"></span><span class="rivet" style="transform:rotate(270deg) translate(97px)"></span><span class="rivet" style="transform:rotate(315deg) translate(97px)"></span>
+              <span class="hublot-play" aria-hidden="true">▶</span>
+            </button>
+            <div class="hublot-txt"><div class="eyebrow">Par le hublot</div><b>Nos vœux pour 2027</b><span>Touchez le hublot : la vidéo s'ouvre en grand, avec le son.</span></div>
+          </div>
           <div class="duo">
             <img src="img/stephanie-portrait.jpg" alt="Stéphanie">
             <img src="img/henri-portrait.jpg" alt="Henri">
@@ -784,6 +831,31 @@ footer small{opacity:.7}
         <h2 style="font-size:1.6rem">Ce qu'il faut savoir avant d'embarquer</h2>
       </div>
       <div class="info-grid" id="infos"></div>
+      <div class="acces" id="acces">
+        <div class="eyebrow">Plan d'accès à l'embarcadère</div>
+        <h3>Escale Alfortville Chinagora</h3>
+        <p class="lead" style="font-size:1rem;margin:0">Au confluent de la Seine et de la Marne, au pied du complexe Chinagora et de ses toits de pagode.</p>
+        <div class="acces-grille">
+          <div>
+            <figure><img src="img/plan-chinagora.jpg" alt="Plan du quartier : l'escale Chinagora sur la rive d'Alfortville, au nord du pont d'Ivry, face à Ivry-sur-Seine" loading="lazy"></figure>
+            <figure class="acces-photo"><img src="img/chinagora-nuit.jpg" alt="Le complexe Chinagora au bord de l'eau, la nuit" loading="lazy"></figure>
+          </div>
+          <div>
+            <div class="acces-bandeau">Embarquement à 13 h 30 · départ vers 14 h<span>1 place du Confluent France-Chine, 94140 Alfortville</span></div>
+            <ul style="margin-top:12px">
+              <li><b>Métro ligne 8</b> : station École Vétérinaire de Maisons-Alfort, puis 10 min à pied.</li>
+              <li><b>Bus 125 et 325</b> : arrêts au pont d'Ivry, tout près (voir le plan).</li>
+              <li><b>En voiture</b> : parking Chinagora, 500 places ; accès en véhicule jusqu'au quai.</li>
+              <li><b>Autocars</b> : parking Chinagora sur réservation.</li>
+              <li><b>Sur place</b> : l'embarcadère est en contrebas du quai, derrière un portillon ; l'équipage vous y attend.</li>
+            </ul>
+            <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chinagora%2C%201%20place%20du%20Confluent%20France-Chine%2C%2094140%20Alfortville" target="_blank" rel="noopener">Itinéraire</a>
+              <a class="btn btn-ghost" href="docs/plan-acces-chinagora.pdf" target="_blank" rel="noopener">Plan à imprimer (PDF)</a>
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ================= STATISTIQUES INVITÉS ================= -->
@@ -1271,6 +1343,10 @@ footer small{opacity:.7}
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fiche invité"><div class="box" id="modal-box"></div></div>
 <audio id="audio" src="media/bande-son.mp3" loop preload="none"></audio>
+<div class="hublot-plein" id="hublot-plein" hidden role="dialog" aria-modal="true" aria-label="Nos vœux pour 2027 en vidéo">
+  <div class="hp-cadre"><video id="hp-video" src="media/voeux-2027.mp4" poster="img/voeux-2027-affiche.jpg" controls playsinline preload="none"></video>
+  <button type="button" class="hp-fermer" id="hp-fermer" aria-label="Fermer la vidéo">×</button></div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -1292,7 +1368,7 @@ const CONFIG = {
   embarquement: { heure: '13 h 30', confirme: true },   // embarquement 13 h 30 (confirmé par Henri le 02/11/2026)
   dateLimiteReponse: '2027-02-20',
   dateLimiteConfirmee: false,   // 20 février 2027 proposé (un mois avant)
-  navire: { nom: 'Vedette privatisée sur la Seine', compagnie: 'Compagnie et bateau à confirmer', quai: 'Quai d\'embarquement à confirmer (Paris)', confirme: false },
+  navire: { nom: 'Vedette privatisée sur la Seine', compagnie: 'Compagnie et bateau à confirmer', quai: 'Escale Alfortville Chinagora (Seine et Marne)', confirme: false },   // quai fixé le 29/12/2026 : plan d'accès dans l'onglet Programme
   voiture: 'Cadillac ou voiture de collection à définir',
   tenue: { titre: 'Marin', note: 'Marinière, bleu marine et blanc, casquette ou bachi… et des chaussures confortables pour le pont' },
   motCle: 'SEINE-20',
@@ -1313,7 +1389,7 @@ const CONFIG = {
     { cle: 'commemoration', titre: 'Événement commémoration', sous: 'Le moment du souvenir : vingt ans, les mots, les photos d\'hier et d\'aujourd\'hui.', cover: 'img/coeur-rouge.jpg' }
   ],
   // Itinéraires : dès qu'une adresse est renseignée, le bouton « Itinéraire » apparaît dans les infos pratiques.
-  adresses: { voeux: 'Hôtel de ville de Serris, 2 place Antoine Mauny, 77700 Serris', quai: '' },
+  adresses: { voeux: 'Hôtel de ville de Serris, 2 place Antoine Mauny, 77700 Serris', quai: 'Chinagora, 1 place du Confluent France-Chine, 94140 Alfortville' },
   programmeConfirme: false,
   programme: [
     { h: '10 h 00', titre: 'Renouvellement des vœux', texte: 'Vingt ans après le 14 février 2007, on se redit oui à l\'hôtel de ville de Serris, en présence de Philippe Descrouet, maire de Serris et président de Val d\'Europe Agglomération (VEA), ami des mariés. L\'ensemble de l\'équipe municipale est convié, ainsi que quelques amis.', img: 'img/mariage-alliance-1.jpg' },
@@ -1684,9 +1760,36 @@ const JUKE = (() => {
     playing = true; setUI();
   }
   Object.keys(STYLES).forEach(k => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.dataset.style = k; c.textContent = STYLES[k].nom; c.addEventListener('click', () => { const was = playing; stop(); current = k; if (was) start(); else setUI(); }); chips.appendChild(c); });
-  btn.addEventListener('click', () => playing ? stop() : start());
+  btn.addEventListener('click', () => { playing ? stop() : start(); try { localStorage.setItem('musique-off', playing ? '' : '1'); } catch (e) { } });
   setUI();
-  return { stop };
+  /* Musique lancée d'office : les navigateurs exigent un premier geste (clic, toucher, touche) ; elle démarre donc au premier geste sur la page,
+     sauf si l'invité l'a coupée lui-même (retenu sur son appareil). */
+  let auto = true;
+  try { auto = localStorage.getItem('musique-off') !== '1'; } catch (e) { }
+  const premierGeste = ev => {
+    ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.removeEventListener(t, premierGeste, true));
+    if (!auto || playing || (ev && ev.target && ev.target.closest && ev.target.closest('#music, #juke-chips, .hublot, #hublot-plein, audio, video'))) return;
+    start();
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, premierGeste, true));
+  return { stop, start, joue: () => playing };
+})();
+
+/* ---------- hublot : vidéo des vœux 2027 ---------- */
+(function hublot() {
+  const h = $('#hublot'), apercu = $('#hublot-video'), plein = $('#hublot-plein'), v = $('#hp-video'), fermer = $('#hp-fermer');
+  if (!h) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apercu.removeAttribute('autoplay'); apercu.pause(); }
+  let musique = false;
+  const ouvrir = () => {
+    musique = JUKE.joue(); if (musique) JUKE.stop();
+    plein.hidden = false; v.currentTime = 0; v.muted = false; v.play().catch(() => { }); fermer.focus();
+  };
+  const clore = () => { v.pause(); plein.hidden = true; h.focus(); if (musique) JUKE.start(); musique = false; };
+  h.addEventListener('click', ouvrir);
+  fermer.addEventListener('click', clore);
+  plein.addEventListener('click', e => { if (e.target === plein) clore(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !plein.hidden) clore(); });
 })();
 
 /* ---------- vagues (canvas) ---------- */
@@ -2208,7 +2311,7 @@ $('#programme-badge').innerHTML = CONFIG.programmeConfirme ? '' : '<span class="
   $('#infos').innerHTML =
     '<div class="info"><h3>Les vœux, à ' + esc(CONFIG.voeux.heure) + '</h3><p><b>' + esc(CONFIG.voeux.lieu) + '</b></p>' + (CONFIG.voeux.officiant ? '<p>Renouvellement des vœux ' + esc(CONFIG.voeux.officiant) + '.</p>' : '') + (CONFIG.voeux.convies ? '<p>' + esc(CONFIG.voeux.convies) + '</p>' : '') + '<p>Arrivez un quart d\'heure avant : les mariés sont ponctuels, la voiture aussi.</p>' + itin(CONFIG.adresses.voeux) + (CONFIG.voeux.confirme ? '' : tbc) + '</div>' +
     '<div class="info"><h3>Le bateau : embarquement à ' + esc(CONFIG.embarquement.heure) + '</h3><p><b>' + esc(CONFIG.navire.quai) + '</b></p><p>' + esc(CONFIG.navire.nom) + ' · ' + esc(CONFIG.navire.compagnie) + '. Embarquement à 13 h 30, départ vers 14 h : un bateau n\'attend pas, même les marins d\'eau douce.</p>' + itin(CONFIG.adresses.quai) + (CONFIG.navire.confirme ? '' : tbc) + '</div>' +
-    '<div class="info"><h3>Venir, se garer, dormir</h3><p>Covoiturage possible depuis les vœux. Métro et parkings proches du quai : précisés dès que l\'embarcadère est fixé. Pour dormir sur place : <a href="#hotels">notre sélection d\'hôtels</a>.</p>' + tbc + '</div>' +
+    '<div class="info"><h3>Venir, se garer, dormir</h3><p>Covoiturage possible depuis les vœux. Métro 8 (École Vétérinaire de Maisons-Alfort), bus 125 et 325, parking Chinagora de 500 places : tout est sur <a href="#acces" onclick="document.getElementById(\'acces\').scrollIntoView({behavior:\'smooth\'});return false">le plan d\'accès</a>. Pour dormir sur place : <a href="#hotels">notre sélection d\'hôtels</a>.</p></div>' +
     '<div class="info"><h3>Nous joindre</h3>' + contacts + '<p>Mot de passe en tête d\'objet de vos mails : <b>' + esc(CONFIG.motCle) + '</b></p></div>' +
     '<div class="info"><h3>Bon à savoir</h3><p>Dress code du jour : marin (marinière, bleu et blanc, casquette ou bachi). Photo du trombinoscope : en marin aussi. La tribu à poils reste à la maison. Pas de danse imposée : on vient pour la Seine et les retrouvailles. Cadeaux : votre présence, une chanson à dédier, ou un souvenir à raconter sur le pont.</p></div>';
 })();
