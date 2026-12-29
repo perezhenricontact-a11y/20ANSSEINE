@@ -633,6 +633,13 @@ footer small{opacity:.7}
 .hublot-txt{max-width:230px;text-align:left}
 .hublot-txt b{display:block;font-family:var(--f-display);font-size:1.3rem;line-height:1.15;margin:2px 0 6px;color:var(--marine,#13294b)}
 .hublot-txt span{font-size:.92rem;color:var(--ink-2,#4a5868)}
+.hublot-zone.haut{flex-direction:column;gap:10px;margin:0 0 4px}
+.hublot-zone.haut .hublot-txt{text-align:center;max-width:none}
+.hublot-zone.haut .hublot-txt b{color:#f6efe0}
+.hublot-zone.haut .hublot-txt span{color:rgba(246,239,224,.8)}
+.hublot.fini .hublot-play{animation:hublot-appel 1.6s ease-in-out infinite}
+@keyframes hublot-appel{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.hublot.fini .hublot-play{animation:none}}
 .hublot-plein{position:fixed;inset:0;z-index:200;background:rgba(6,16,30,.88);display:grid;place-items:center;padding:18px}
 .hublot-plein[hidden]{display:none}
 .hp-cadre{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:94vw;border-radius:26px;padding:10px;
@@ -676,6 +683,14 @@ footer small{opacity:.7}
 <header class="masthead">
   <div class="wrap gutter hero">
     <div class="hero-text">
+      <div class="hublot-zone haut">
+        <button type="button" class="hublot" id="hublot" aria-label="Regarder en grand, avec le son, la vidéo de nos vœux pour 2027">
+          <span class="hublot-verre"><video id="hublot-video" src="media/voeux-2027.mp4" poster="img/voeux-2027-affiche.jpg" muted playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="hublot-reflet"></span></span>
+          <span class="rivet" style="transform:rotate(0deg) translate(97px)"></span><span class="rivet" style="transform:rotate(45deg) translate(97px)"></span><span class="rivet" style="transform:rotate(90deg) translate(97px)"></span><span class="rivet" style="transform:rotate(135deg) translate(97px)"></span><span class="rivet" style="transform:rotate(180deg) translate(97px)"></span><span class="rivet" style="transform:rotate(225deg) translate(97px)"></span><span class="rivet" style="transform:rotate(270deg) translate(97px)"></span><span class="rivet" style="transform:rotate(315deg) translate(97px)"></span>
+          <span class="hublot-play" aria-hidden="true">▶</span>
+        </button>
+        <div class="hublot-txt"><div class="eyebrow">Par le hublot</div><b>Nos vœux pour 2027</b><span>Touchez le hublot pour la revoir en grand, avec le son.</span></div>
+      </div>
       <div class="presente" id="presente">Les Cheeky Dancers présentent</div>
       <h1>Célébration <span class="vingt">20 ans</span><br><span class="h1-date">20 mars 2027</span></h1>
       <div class="sous">Du rock'n'roll aux flots de la Seine · Stéphanie &amp; Henri</div>
@@ -768,14 +783,6 @@ footer small{opacity:.7}
           </div>
         </div>
         <div class="card prose">
-          <div class="hublot-zone">
-            <button type="button" class="hublot" id="hublot" aria-label="Regarder en grand, avec le son, la vidéo de nos vœux pour 2027">
-              <span class="hublot-verre"><video id="hublot-video" src="media/voeux-2027.mp4" poster="img/voeux-2027-affiche.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="hublot-reflet"></span></span>
-              <span class="rivet" style="transform:rotate(0deg) translate(97px)"></span><span class="rivet" style="transform:rotate(45deg) translate(97px)"></span><span class="rivet" style="transform:rotate(90deg) translate(97px)"></span><span class="rivet" style="transform:rotate(135deg) translate(97px)"></span><span class="rivet" style="transform:rotate(180deg) translate(97px)"></span><span class="rivet" style="transform:rotate(225deg) translate(97px)"></span><span class="rivet" style="transform:rotate(270deg) translate(97px)"></span><span class="rivet" style="transform:rotate(315deg) translate(97px)"></span>
-              <span class="hublot-play" aria-hidden="true">▶</span>
-            </button>
-            <div class="hublot-txt"><div class="eyebrow">Par le hublot</div><b>Nos vœux pour 2027</b><span>Touchez le hublot : la vidéo s'ouvre en grand, avec le son.</span></div>
-          </div>
           <div class="duo">
             <img src="img/stephanie-portrait.jpg" alt="Stéphanie">
             <img src="img/henri-portrait.jpg" alt="Henri">
@@ -1780,6 +1787,8 @@ const JUKE = (() => {
   const h = $('#hublot'), apercu = $('#hublot-video'), plein = $('#hublot-plein'), v = $('#hp-video'), fermer = $('#hp-fermer');
   if (!h) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apercu.removeAttribute('autoplay'); apercu.pause(); }
+  /* lue une seule fois, sans le son (seule lecture automatique permise par les navigateurs) ; à la fin, le bouton ▶ invite à la revoir avec le son */
+  apercu.addEventListener('ended', () => h.classList.add('fini'));
   let musique = false;
   const ouvrir = () => {
     musique = JUKE.joue(); if (musique) JUKE.stop();
