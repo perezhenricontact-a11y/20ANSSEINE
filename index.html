@@ -1419,7 +1419,7 @@ const CONFIG = {
   // Liste fermée des invités — une ligne par invitation (cabine).
   // { prenom, initiale, photo: 'img/marins/xxx.jpg' ou '', avec: { prenom, initiale, photo } (facultatif), photoDuo: 'img/marins/xxx-duo.jpg' (une seule photo à deux), statut: 'oui' | 'attente' }
   // Seules les invitations « oui » apparaissent dans le trombinoscope (ils ont dit oui), comme sur le site des 60 ans.
-  releve: '6 décembre 2026 à 5 h',   // date du relevé de secours ci-dessous (la lecture en direct le remplace dès qu'elle répond)
+  releve: '30 décembre 2026 à 1 h 38',   // date du relevé de secours ci-dessous (la lecture en direct le remplace dès qu'elle répond)
   invites: [
     { prenom: 'Sophie', initiale: 'P', statut: 'attente' },
     { prenom: 'Nicolas', initiale: 'P', statut: 'oui', photo: 'img/marins/nicolas-p.jpg', quand: 'Dès les vœux, à 10 h', recu: '2026-11-11T19:53:20.777Z' },
@@ -1448,12 +1448,12 @@ const CONFIG = {
     { prenom: 'Anne', initiale: 'S', statut: 'oui', photo: 'img/marins/anne-s.jpg', recu: '2026-11-21T05:14:19.681Z' },
     { prenom: 'Ginette', initiale: 'L', statut: 'attente' },
     { prenom: 'Christian', initiale: 'B', avec: { prenom: 'Madame', initiale: 'B' }, statut: 'peut-etre', recu: '2026-12-02T02:30:23.501Z' },
-    { prenom: 'Anne-Sophie', initiale: 'T', avec: { prenom: 'Patrick', initiale: '' }, statut: 'attente' },
+    { prenom: 'Anne-Sophie', initiale: 'T', avec: { prenom: 'Patrick', initiale: '' }, statut: 'oui', avecVient: true, recu: '2026-12-29T06:12:29.664Z' },
     { prenom: 'Jean-Marie', initiale: 'L', avec: { prenom: 'Catherine', initiale: 'L' }, statut: 'attente', photoDuo: 'img/marins/jean-marie-l-duo.jpg' },   // Lecomte — ajoutés par Henri le 09/12/2026
     { prenom: 'Patricia', initiale: 'L', avec: { prenom: 'Monsieur', initiale: 'L' }, statut: 'attente' },   // Lemoine — ajoutés par Henri le 09/12/2026
     { prenom: 'Cathy', initiale: '', statut: 'attente' },   // ajoutée par Henri le 22/12/2026 (nom à préciser)
-    { prenom: 'Marco', initiale: 'A', avec: { prenom: 'Ghislaine', initiale: 'M' }, statut: 'attente' },   // Marco Attuel et Ghislaine Magro — ajoutés par Henri le 22/12/2026
-    { prenom: 'Hugo', initiale: 'P', avec: { prenom: 'Aurélie', initiale: 'P' }, statut: 'attente' }   // Hugo et Aurélie Pézetta — ajoutés par Henri le 22/12/2026
+    { prenom: 'Marco', initiale: 'A', avec: { prenom: 'Ghislaine', initiale: 'M' }, statut: 'oui', avecVient: true, recu: '2026-12-25T16:56:30.103Z' },   // Marco Attuel et Ghislaine Magro — ajoutés par Henri le 22/12/2026
+    { prenom: 'Hugo', initiale: 'P', avec: { prenom: 'Aurélie', initiale: 'P' }, statut: 'non', avecVient: false, recu: '2026-12-29T11:02:54.105Z' }   // Hugo et Aurélie Pézetta — ajoutés par Henri le 22/12/2026
   ],
   surprises: [
     { date: '2026-12-24', titre: 'Surprise n° 1', indice: 'Elle tient dans une pochette et se joue à 45 tours.', texte: 'Texte dévoilé à la date : à rédiger par les hôtes.' },
