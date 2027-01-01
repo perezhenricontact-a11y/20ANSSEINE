@@ -1419,7 +1419,7 @@ const CONFIG = {
   // Liste fermée des invités — une ligne par invitation (cabine).
   // { prenom, initiale, photo: 'img/marins/xxx.jpg' ou '', avec: { prenom, initiale, photo } (facultatif), photoDuo: 'img/marins/xxx-duo.jpg' (une seule photo à deux), statut: 'oui' | 'attente' }
   // Seules les invitations « oui » apparaissent dans le trombinoscope (ils ont dit oui), comme sur le site des 60 ans.
-  releve: '1er janvier 2027 à 14 h',   // date du relevé de secours ci-dessous (la lecture en direct le remplace dès qu'elle répond)
+  releve: '1er janvier 2027 à 17 h',   // date du relevé de secours ci-dessous (la lecture en direct le remplace dès qu'elle répond)
   invites: [
     { prenom: 'Sophie', initiale: 'P', statut: 'peut-etre', signale: '2027-01-01T12:30:00.000Z' },
     { prenom: 'Nicolas', initiale: 'P', statut: 'oui', photo: 'img/marins/nicolas-p.jpg', quand: 'Dès les vœux, à 10 h', recu: '2026-11-11T19:53:20.777Z' },
@@ -1456,7 +1456,8 @@ const CONFIG = {
     { prenom: 'Christine', initiale: 'F', avec: { prenom: 'Monsieur', initiale: '' }, statut: 'oui', avecVient: true, signale: '2027-01-01T13:00:00.000Z' },   // trois invitations ajoutées par Henri le 01/01/2027
     { prenom: 'Laurence', initiale: 'B', avec: { prenom: 'Jean-Marc', initiale: 'L' }, statut: 'attente' },
     { prenom: 'Christophe', initiale: 'S', avec: { prenom: 'Jennifer', initiale: 'S' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T12:30:00.000Z' },
-    { prenom: 'Cyrille', initiale: 'L', avec: { prenom: 'Madame', initiale: 'L' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T13:00:00.000Z' }   // ajoutés par Henri le 01/01/2027
+    { prenom: 'Cyrille', initiale: 'L', avec: { prenom: 'Madame', initiale: 'L' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T13:00:00.000Z' },   // ajoutés par Henri le 01/01/2027
+    { prenom: 'Jean-Louis', initiale: 'D', avec: { prenom: 'Véronique', initiale: 'D' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T16:00:00.000Z' }   // ajoutés par Henri le 01/01/2027
   ],
   surprises: [
     { date: '2026-12-24', titre: 'Surprise n° 1', indice: 'Elle tient dans une pochette et se joue à 45 tours.', texte: 'Texte dévoilé à la date : à rédiger par les hôtes.' },
