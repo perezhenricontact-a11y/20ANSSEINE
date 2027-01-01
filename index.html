@@ -1419,41 +1419,44 @@ const CONFIG = {
   // Liste fermée des invités — une ligne par invitation (cabine).
   // { prenom, initiale, photo: 'img/marins/xxx.jpg' ou '', avec: { prenom, initiale, photo } (facultatif), photoDuo: 'img/marins/xxx-duo.jpg' (une seule photo à deux), statut: 'oui' | 'attente' }
   // Seules les invitations « oui » apparaissent dans le trombinoscope (ils ont dit oui), comme sur le site des 60 ans.
-  releve: '30 décembre 2026 à 1 h 38',   // date du relevé de secours ci-dessous (la lecture en direct le remplace dès qu'elle répond)
+  releve: '1er janvier 2027 à 13 h 30',   // date du relevé de secours ci-dessous (la lecture en direct le remplace dès qu'elle répond)
   invites: [
-    { prenom: 'Sophie', initiale: 'P', statut: 'attente' },
+    { prenom: 'Sophie', initiale: 'P', statut: 'peut-etre', signale: '2027-01-01T12:30:00.000Z' },
     { prenom: 'Nicolas', initiale: 'P', statut: 'oui', photo: 'img/marins/nicolas-p.jpg', quand: 'Dès les vœux, à 10 h', recu: '2026-11-11T19:53:20.777Z' },
     { prenom: 'Bernard', initiale: 'K', avec: { prenom: 'Nathalie', initiale: 'K' }, statut: 'non', avecVient: false, recu: '2026-11-15T14:27:50.885Z' },
     { prenom: 'Eliane', initiale: 'P', statut: 'oui', photo: 'img/marins/eliane-p.jpg', quand: 'Dès les vœux, à 10 h', recu: '2026-11-11T19:57:39.602Z' },
     { prenom: 'Geneviève', initiale: 'R', avec: { prenom: 'Thierry', initiale: '' }, avecVient: true, statut: 'oui', photoDuo: 'img/marins/genevieve-r-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-15T15:20:00.000Z' },
-    { prenom: 'Henri III', initiale: 'P', avec: { prenom: 'Valérie', initiale: 'P' }, statut: 'attente' },
+    { prenom: 'Henri III', initiale: 'P', avec: { prenom: 'Valérie', initiale: 'P' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T12:30:00.000Z' },
     { prenom: 'Sonia', initiale: 'D', avec: { prenom: 'Hervé', initiale: 'J' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/sonia-d-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-12T19:37:03.569Z' },
     { prenom: 'Philippe', initiale: 'D', avec: { prenom: 'Véronique', initiale: 'D' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/philippe-d-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-15T15:40:00.000Z' },
     { prenom: 'Antonio', initiale: 'H', avec: { prenom: 'Véronique', initiale: 'H' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/antonio-h-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-14T05:55:25.364Z' },
     { prenom: 'Gilbert', initiale: 'P', avec: { prenom: 'Nathalie', initiale: 'P' }, statut: 'non', avecVient: false, recu: '2026-11-14T04:09:30.211Z' },
     { prenom: 'Marc', initiale: 'F', avec: { prenom: 'Stéphanie', initiale: 'F' }, statut: 'peut-etre', avecVient: true, photoDuo: 'img/marins/marc-f-duo.jpg', recu: '2026-11-15T17:15:00.000Z' },
-    { prenom: 'Philippe', initiale: 'G', avec: { prenom: 'Madame', initiale: 'G' }, statut: 'attente' },
+    { prenom: 'Philippe', initiale: 'G', avec: { prenom: 'Madame', initiale: 'G' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T12:30:00.000Z' },
     { prenom: 'Sébastien', initiale: 'N', avec: { prenom: 'Karona', initiale: 'T' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/sebastien-n-duo.jpg', recu: '2026-11-14T05:54:45.369Z' },
-    { prenom: 'Romain', initiale: 'A', avec: { prenom: 'Meriem', initiale: 'A' }, statut: 'attente' },
+    { prenom: 'Romain', initiale: 'A', avec: { prenom: 'Meriem', initiale: 'A' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T12:30:00.000Z' },
     { prenom: 'Taïeb', initiale: 'A', avec: { prenom: 'Jamila', initiale: 'A' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/taieb-a-duo.jpg', quand: 'À l\'embarquement', quandAcc: 'À l\'embarquement', recu: '2026-11-12T21:28:14.806Z' },
     { prenom: 'Noura', initiale: 'B', statut: 'oui', photo: 'img/marins/noura-b.jpg', quand: 'Dès les vœux, à 10 h', recu: '2026-11-12T19:22:57.379Z' },
     { prenom: 'Ali', initiale: 'M', avec: { prenom: 'Saliha', initiale: 'M' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/ali-m-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-15T16:05:00.000Z' },
     { prenom: 'Rudolphe', initiale: 'M', avec: { prenom: 'Charlotte', initiale: 'M' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/rudolphe-m-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-15T18:30:30.344Z' },
-    { prenom: 'Ghislain', initiale: 'D', avec: { prenom: 'Charlotte', initiale: '' }, statut: 'attente' },   // Ghislain Delvaux et Charlotte (prénom donné par Henri le 22/12/2026)
+    { prenom: 'Ghislain', initiale: 'D', avec: { prenom: 'Charlotte', initiale: '' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T12:30:00.000Z' },   // Ghislain Delvaux et Charlotte (prénom donné par Henri le 22/12/2026)
     { prenom: 'Rémi', initiale: 'R', avec: { prenom: 'Martine', initiale: 'R' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/remi-r-duo.jpg', quand: 'À l\'embarquement', quandAcc: 'À l\'embarquement', recu: '2026-11-14T17:30:33.749Z' },
     { prenom: 'Vitor', initiale: 'R', avec: { prenom: 'Madame', initiale: 'R' }, statut: 'attente' },
     { prenom: 'Xavier', initiale: 'R', avec: { prenom: 'Isabelle', initiale: 'R' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/xavier-r-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-11-15T15:48:18.721Z' },
     { prenom: 'David', initiale: 'P', avec: { prenom: 'Laurence', initiale: 'P' }, statut: 'oui', avecVient: true, photoDuo: 'img/marins/david-p-duo.jpg', quand: 'Dès les vœux, à 10 h', quandAcc: 'Dès les vœux, à 10 h', recu: '2026-12-04T15:45:12.090Z' },
     { prenom: 'Ana', initiale: '', avec: { prenom: 'Marco', initiale: '' }, statut: 'non', avecVient: false, recu: '2026-11-15T16:21:54.058Z' },
     { prenom: 'Anne', initiale: 'S', statut: 'oui', photo: 'img/marins/anne-s.jpg', recu: '2026-11-21T05:14:19.681Z' },
-    { prenom: 'Ginette', initiale: 'L', statut: 'attente' },
+    { prenom: 'Ginette', initiale: 'L', statut: 'peut-etre', signale: '2027-01-01T12:30:00.000Z' },
     { prenom: 'Christian', initiale: 'B', avec: { prenom: 'Madame', initiale: 'B' }, statut: 'peut-etre', recu: '2026-12-02T02:30:23.501Z' },
     { prenom: 'Anne-Sophie', initiale: 'T', avec: { prenom: 'Patrick', initiale: '' }, statut: 'oui', avecVient: true, recu: '2026-12-29T06:12:29.664Z' },
     { prenom: 'Jean-Marie', initiale: 'L', avec: { prenom: 'Catherine', initiale: 'L' }, statut: 'attente', photoDuo: 'img/marins/jean-marie-l-duo.jpg' },   // Lecomte — ajoutés par Henri le 09/12/2026
-    { prenom: 'Patricia', initiale: 'L', avec: { prenom: 'Monsieur', initiale: 'L' }, statut: 'attente' },   // Lemoine — ajoutés par Henri le 09/12/2026
-    { prenom: 'Cathy', initiale: '', statut: 'attente' },   // ajoutée par Henri le 22/12/2026 (nom à préciser)
+    { prenom: 'Patricia', initiale: 'L', avec: { prenom: 'Monsieur', initiale: 'L' }, statut: 'oui', avecVient: false, signale: '2027-01-01T12:30:00.000Z' },   // Lemoine — ajoutés par Henri le 09/12/2026
+    { prenom: 'Cathy', initiale: '', statut: 'oui', signale: '2027-01-01T12:30:00.000Z' },   // ajoutée par Henri le 22/12/2026 (nom à préciser)
     { prenom: 'Marco', initiale: 'A', avec: { prenom: 'Ghislaine', initiale: 'M' }, statut: 'oui', avecVient: true, recu: '2026-12-25T16:56:30.103Z' },   // Marco Attuel et Ghislaine Magro — ajoutés par Henri le 22/12/2026
-    { prenom: 'Hugo', initiale: 'P', avec: { prenom: 'Aurélie', initiale: 'P' }, statut: 'non', avecVient: false, recu: '2026-12-29T11:02:54.105Z' }   // Hugo et Aurélie Pézetta — ajoutés par Henri le 22/12/2026
+    { prenom: 'Hugo', initiale: 'P', avec: { prenom: 'Aurélie', initiale: 'P' }, statut: 'non', avecVient: false, recu: '2026-12-29T11:02:54.105Z' },   // Hugo et Aurélie Pézetta — ajoutés par Henri le 22/12/2026
+    { prenom: 'Christine', initiale: 'F', statut: 'attente' },   // trois invitations ajoutées par Henri le 01/01/2027
+    { prenom: 'Laurence', initiale: 'B', avec: { prenom: 'Monsieur', initiale: 'B' }, statut: 'attente' },
+    { prenom: 'Christophe', initiale: 'S', avec: { prenom: 'Véronique', initiale: 'S' }, statut: 'peut-etre', avecVient: true, signale: '2027-01-01T12:30:00.000Z' }
   ],
   surprises: [
     { date: '2026-12-24', titre: 'Surprise n° 1', indice: 'Elle tient dans une pochette et se joue à 45 tours.', texte: 'Texte dévoilé à la date : à rédiger par les hôtes.' },
@@ -1997,7 +2000,18 @@ $('#programme-badge').innerHTML = CONFIG.programmeConfirme ? '' : '<span class="
   render();
   /* DIRECT : l'application Web du script (CONFIG.liveUrl) renvoie, pour chaque invitation de la liste, le statut, le conjoint prévu et la photo autorisée. Garde-fou : seules les clés de la liste sont prises en compte. */
   const vg = u => /^https:\/\/lh3\.googleusercontent\.com\/d\/[-\w]+$/.test(u || '') ? u + '=w480' : (u || '');   // vignette de 480 px au lieu de l'original
+  /* Réponses données de vive voix à Henri (champ « signale » de la liste) : elles comptent tant que le formulaire n'a pas de réponse plus récente. */
+  function avecSignales(d) {
+    const l = (d.invites || []).slice();
+    CONFIG.invites.forEach(i => { if (!i.signale) return;
+      if (!i.dit) i.dit = { statut: i.statut, avecVient: i.avecVient };
+      const k = l.findIndex(o => slug(o.cle) === cle(i)), o = k < 0 ? { cle: cle(i) } : l[k];
+      if (o.recu && o.recu > i.signale) return;
+      const n = Object.assign({}, o, i.dit, { recu: i.signale }); if (k < 0) l.push(n); else l[k] = n; });
+    return Object.assign({}, d, { invites: l });
+  }
   function appliquerDirect(d) {
+    d = avecSignales(d);
     const parCle = {}; CONFIG.invites.forEach(i => parCle[cle(i)] = i);
     let n = 0;
     (d.invites || []).forEach(o => {
@@ -2013,6 +2027,7 @@ $('#programme-badge').innerHTML = CONFIG.programmeConfirme ? '' : '<span class="
   }
   /* page de garde : pastilles des invités qui ont confirmé (photo ou initiales) et bandeau des dernières confirmations, avec celles du jour */
   function accueilDirect(d) {
+    d = avecSignales(d);
     const parCle = {}; CONFIG.invites.forEach(i => parCle[cle(i)] = i);
     const oui = (d.invites || []).filter(o => o.statut === 'oui' && parCle[slug(o.cle)]).map(o => ({ o, i: parCle[slug(o.cle)], t: o.recu ? new Date(o.recu) : null }))
       .sort((a, b) => (b.t || 0) - (a.t || 0));
