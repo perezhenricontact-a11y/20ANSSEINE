@@ -490,6 +490,7 @@
   },
   {
    "cle": "ginette-l",
+   "photo": "seine20/ginette-l.jpg",
    "statut": "attente"
   },
   {
@@ -501,6 +502,7 @@
   {
    "avecVient": true,
    "cle": "annesophie-t",
+   "photoDuo": "seine20/annesophie-t-duo.jpg",
    "recu": "2026-12-29T06:12:29.664Z",
    "statut": "oui"
   },
